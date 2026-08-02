@@ -45,10 +45,10 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://gitee.com/koko0200/glean-chwah"
-Documentation = "https://gitee.com/koko0200/glean-chwah#readme"
-Repository = "https://gitee.com/koko0200/glean-chwah.git"
-Issues = "https://gitee.com/koko0200/glean-chwah/issues"
+Homepage = "https://github.com/koko0200-max/glean-chwah"
+Documentation = "https://github.com/koko0200-max/glean-chwah#readme"
+Repository = "https://github.com/koko0200-max/glean-chwah.git"
+Issues = "https://github.com/koko0200-max/glean-chwah/issues"
 
 [project.optional-dependencies]
 dev = ["pytest>=8,<9", "pytest-asyncio>=0.23,<1.0", "pytest-cov", "pytest-mock"]
