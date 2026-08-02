@@ -20,3 +20,4 @@ coverage.json
 coverage_full.json
 *.exe
 *.pkg
+_tmpy/
