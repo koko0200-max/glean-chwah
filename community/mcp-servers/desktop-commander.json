@@ -1,0 +1,25 @@
+{
+  "name": "desktop-commander",
+  "description": "Desktop Commander MCP — AI驱动的文件管理和终端命令执行",
+  "command": [
+    "python",
+    "-m",
+    "mcp_desktop_commander"
+  ],
+  "transport": "stdio",
+  "tools": [
+    "file_search",
+    "file_read",
+    "file_write",
+    "terminal_execute",
+    "process_list"
+  ],
+  "config": {
+    "allowed_paths": [
+      "~"
+    ]
+  },
+  "install": "pip install mcp-desktop-commander",
+  "license": "MIT",
+  "version": "0.1.0"
+}

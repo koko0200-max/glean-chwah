@@ -1,0 +1,23 @@
+{
+  "name": "github-mcp",
+  "description": "GitHub MCP — 仓库管理、PR 审查和 Issue 跟踪",
+  "command": [
+    "python",
+    "-m",
+    "mcp_github"
+  ],
+  "transport": "stdio",
+  "tools": [
+    "list_repos",
+    "get_pr",
+    "create_issue",
+    "merge_pr",
+    "search_code"
+  ],
+  "config": {
+    "token_env": "GITHUB_TOKEN"
+  },
+  "install": "pip install mcp-github",
+  "license": "MIT",
+  "version": "0.1.0"
+}

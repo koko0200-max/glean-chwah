@@ -1,0 +1,196 @@
+name: desktop-build
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "desktop/**"
+      - ".github/workflows/desktop-build.yml"
+  pull_request:
+    paths:
+      - "desktop/**"
+
+jobs:
+  # ── Job 1: Build Vue UI (runs in parallel with runtime build) ─────────────
+  build-ui:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install workspace deps
+        run: npm ci
+
+      - name: Build UI
+        run: npm run build
+        working-directory: desktop/ui
+
+      - name: Upload UI dist
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-dist
+          path: desktop/ui/dist/
+          if-no-files-found: error
+
+  # ── Job 2: Build Python runtime (runs in parallel with UI build) ──────────
+  build-runtime:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: desktop/requirements-runtime.txt
+
+      - name: Install runtime build dependencies
+        run: python -m pip install -r desktop/requirements-runtime.txt
+
+      - name: Build self-contained Python runtime
+        run: python tools/build_desktop_runtime.py
+
+      - name: Upload runtime artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: runtime-${{ matrix.os }}
+          path: desktop/dist_runtime/*
+          if-no-files-found: warn
+
+  # ── Job 3: Package Electron app (depends on UI + runtime) ─────────────────
+  package:
+    needs: [build-ui, build-runtime]
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install workspace deps
+        run: npm ci
+
+      - name: Download UI dist
+        uses: actions/download-artifact@v4
+        with:
+          name: ui-dist
+          path: desktop/ui/dist/
+
+      - name: Download Python runtime
+        uses: actions/download-artifact@v4
+        with:
+          name: runtime-${{ matrix.os }}
+          path: desktop/dist_runtime/
+
+      - name: Decode Windows code-signing cert (if provided)
+        if: ${{ matrix.os == 'windows-latest' && secrets.WIN_CODESIGN_CERT_FILE != '' }}
+        shell: bash
+        env:
+          WIN_CODESIGN_CERT_FILE: ${{ secrets.WIN_CODESIGN_CERT_FILE }}
+        run: |
+          echo "$WIN_CODESIGN_CERT_FILE" | base64 -d > "$RUNNER_TEMP/codeSign.pfx"
+          echo "WIN_CERT_PATH=$RUNNER_TEMP/codeSign.pfx" >> "$GITHUB_ENV"
+
+      - name: Enable Windows signing in build config (if secrets present)
+        if: ${{ matrix.os == 'windows-latest' && secrets.WIN_CODESIGN_CERT_FILE != '' }}
+        working-directory: desktop
+        run: |
+          node -e 'const fs=require("fs");let s=fs.readFileSync("electron-builder.yml","utf8");const ph="  # WIN_SIGN_PLACEHOLDER";const nl="  signtoolOptions:\n    certificateFile: \"${env:WIN_CERT_PATH}\"\n    certificatePassword: \"${env:WIN_CODESIGN_CERT_PASSWORD}\"\n    signDlls: true";if(s.includes(ph)){s=s.replace(ph,nl);fs.writeFileSync("electron-builder.yml",s);console.log("win signing enabled");}else{console.log("no placeholder found");}'
+
+      - name: Import macOS code-signing cert (if provided)
+        if: ${{ matrix.os == 'macos-latest' && secrets.MAC_CERT_P12_BASE64 != '' }}
+        uses: apple-actions/import-codesign-certs@v3
+        with:
+          p12-file-base64: ${{ secrets.MAC_CERT_P12_BASE64 }}
+          p12-password: ${{ secrets.MAC_CERT_PASSWORD }}
+
+      - name: Enable notarization in build config (if secrets present)
+        if: ${{ matrix.os == 'macos-latest' && secrets.MAC_NOTARIZE_APPLE_ID != '' }}
+        working-directory: desktop
+        env:
+          MAC_NOTARIZE_TEAM_ID: ${{ secrets.MAC_NOTARIZE_TEAM_ID }}
+        run: |
+          node -e 'const fs=require("fs");let s=fs.readFileSync("electron-builder.yml","utf8");const ph="  # NOTARIZE_PLACEHOLDER";const nl="  notarize:\n    teamId: \"${env:MAC_NOTARIZE_TEAM_ID}\"";if(s.includes(ph)){s=s.replace(ph,nl);fs.writeFileSync("electron-builder.yml",s);console.log("notarize enabled");}else{console.log("no placeholder found");}'
+
+      - name: Package (per-OS)
+        working-directory: desktop
+        run: >-
+          npx electron-builder
+          --${{ matrix.os == 'windows-latest' && 'win' || matrix.os == 'macos-latest' && 'mac' || 'linux' }}
+          --config electron-builder.yml
+          --publish never
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Signing is env-gated; unset secrets → unsigned dev/CI build.
+          WIN_CERT_PATH: ${{ env.WIN_CERT_PATH }}
+          WIN_CODESIGN_CERT_PASSWORD: ${{ secrets.WIN_CODESIGN_CERT_PASSWORD }}
+          MAC_CODESIGN_IDENTITY: ${{ secrets.MAC_CODESIGN_IDENTITY }}
+          # Notarization creds consumed by @electron/notarize (env names fixed by the lib)
+          APPLE_ID: ${{ secrets.MAC_NOTARIZE_APPLE_ID }}
+          APPLE_ID_PASSWORD: ${{ secrets.MAC_NOTARIZE_APPLE_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.MAC_NOTARIZE_TEAM_ID }}
+          # Forwarded for the CI placeholder-injection step above
+          MAC_NOTARIZE_TEAM_ID: ${{ secrets.MAC_NOTARIZE_TEAM_ID }}
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: desktop-${{ matrix.os }}
+          path: desktop/release/*
+          if-no-files-found: warn
+
+  # ── Job 4: Docker image & compose health check ────────────────────────────
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build API image
+        run: docker build -f Dockerfile.api -t gleanchwah-api:0.9.2 .
+
+      - name: Smoke-test API image
+        run: |
+          docker run -d --name gleanchwah-api-smoke -p 8000:8000 gleanchwah-api:0.9.2
+          for i in {1..30}; do
+            if curl -fsS http://localhost:8000/api/health >/dev/null 2>&1; then
+              echo "API health check passed"
+              break
+            fi
+            sleep 2
+          done
+          docker rm -f gleanchwah-api-smoke
+
+      - name: Build full-stack image
+        run: docker build -f Dockerfile -t gleanchwah:0.9.2 .
+
+      - name: docker-compose up & health check
+        run: |
+          docker compose up -d --wait
+          curl -fsS http://localhost:8765/api/health >/dev/null && echo "compose API health OK"
+          docker compose down
+
+      - name: Upload Docker build reports
+        uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: docker-logs
+          path: /tmp/docker-*.log

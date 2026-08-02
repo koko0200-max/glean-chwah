@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>拾遗 — 通用 AI Agent 框架</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    color: #1e293b;
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    min-height: 100vh;
+  }
+  .hero {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #a855f7 100%);
+    color: white;
+    padding: 100px 20px 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 70% 30%, rgba(255,255,255,0.08) 0%, transparent 50%);
+  }
+  .hero h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    position: relative;
+    margin-bottom: 16px;
+  }
+  .hero p {
+    font-size: 1.25rem;
+    opacity: 0.9;
+    position: relative;
+    max-width: 600px;
+    margin: 0 auto 32px;
+  }
+  .hero .badges {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative;
+    margin-bottom: 40px;
+  }
+  .hero .badge {
+    padding: 6px 16px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    font-size: 0.85rem;
+    font-weight: 500;
+  }
+  .cta {
+    display: inline-flex;
+    gap: 12px;
+    position: relative;
+  }
+  .cta a {
+    padding: 14px 32px;
+    border-radius: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .cta .primary {
+    background: white;
+    color: #4f46e5;
+  }
+  .cta .primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+  .cta .secondary {
+    background: rgba(255,255,255,0.15);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+  .cta .secondary:hover { background: rgba(255,255,255,0.25); }
+
+  section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 20px;
+  }
+  section h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 16px;
+  }
+  section .subtitle {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 48px;
+    font-size: 1.1rem;
+  }
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+  .feature {
+    background: white;
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    border: 1px solid #e2e8f0;
+    transition: all 0.2s;
+  }
+  .feature:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.08); }
+  .feature .icon { font-size: 2rem; margin-bottom: 16px; }
+  .feature h3 { font-size: 1.15rem; margin-bottom: 8px; }
+  .feature p { color: #64748b; font-size: 0.95rem; line-height: 1.7; }
+
+  .numbers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 24px;
+    text-align: center;
+  }
+  .number { padding: 32px; background: white; border-radius: 16px; border: 1px solid #e2e8f0; }
+  .number .big { font-size: 2.5rem; font-weight: 800; color: #4f46e5; }
+  .number .label { color: #64748b; font-size: 0.9rem; margin-top: 4px; }
+
+  .quickstart {
+    background: #1e293b;
+    color: #e2e8f0;
+    border-radius: 16px;
+    padding: 40px;
+    font-family: 'JetBrains Mono', 'Cascadia Code', monospace;
+    font-size: 0.9rem;
+    line-height: 1.8;
+    overflow-x: auto;
+  }
+  .quickstart .p { color: #94a3b8; }
+  .quickstart .cmd { color: #a5b4fc; }
+
+  footer {
+    text-align: center;
+    padding: 40px 20px;
+    color: #94a3b8;
+    font-size: 0.85rem;
+  }
+  footer a { color: #6366f1; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>🚢 拾遗 GleanChwah</h1>
+  <p>通用 AI Agent 框架 — 融合自进化学习、多 Agent 协作、企业级安全</p>
+  <div class="badges">
+    <span class="badge">v0.5.0</span>
+    <span class="badge">270 测试</span>
+    <span class="badge">MIT</span>
+    <span class="badge">Python 3.12+</span>
+    <span class="badge">Win/Mac/Linux</span>
+  </div>
+  <div class="cta">
+    <a href="https://gitee.com/koko0200/gleanchwah" class="primary">⭐ GitHub</a>
+    <a href="#quickstart" class="secondary">快速开始 ↓</a>
+  </div>
+</div>
+
+<section>
+  <h2>🎯 为什么选择拾遗？</h2>
+  <p class="subtitle">不只是一个「聊天界面套 API」——真正的 Agent 框架</p>
+  <div class="features">
+    <div class="feature">
+      <div class="icon">🧬</div>
+      <h3>自进化学习循环</h3>
+      <p>Tracker→Evaluator→Reflector→Crystallizer→Nudge 五阶段闭环。系统自动从用户交互中学习，将重复模式结晶为永久技能。硬门控审核，防止错误进化。</p>
+    </div>
+    <div class="feature">
+      <div class="icon">🤖</div>
+      <h3>多 Agent 智能协同</h3>
+      <p>5 个内置 Agent (analyst/coder/writer/researcher/general)，自动路由、任务分解、并行执行、上下文 Handoff。Canvas DAG 可视化整体协作流程。</p>
+    </div>
+    <div class="feature">
+      <div class="icon">🔐</div>
+      <h3>企业级安全体系</h3>
+      <p>JWT + RBAC 三级鉴权、全量审计日志、沙箱安全执行、提示注入防护 11 条规则、AES-256 加密存储、CycloneDX SBOM。</p>
+    </div>
+    <div class="feature">
+      <div class="icon">📊</div>
+      <h3>供应链分析引擎</h3>
+      <p>OLAP 多维透视、Z-score 异常检测、趋势预测（线性/ARIMA/Prophet）、供应链 Dashboard（缺货率排名+运费+预警）。</p>
+    </div>
+    <div class="feature">
+      <div class="icon">📦</div>
+      <h3>全栈交付就绪</h3>
+      <p>pip install · Docker · docker-compose · Kubernetes Helm · Windows NSIS (78MB) · 全程零外部配置。</p>
+    </div>
+    <div class="feature">
+      <div class="icon">🛠️</div>
+      <h3>插件生态 + 可观测性</h3>
+      <p>BasePlugin SDK + 3 示例插件 + pip 远程安装。Prometheus metrics、JSON 结构化日志、分布式链路追踪。</p>
+    </div>
+  </div>
+</section>
+
+<section style="background: white; border-radius: 24px; margin: 0 auto 80px; padding: 80px 20px;">
+  <h2>📊 项目数据</h2>
+  <div class="numbers">
+    <div class="number"><div class="big">270</div><div class="label">测试通过</div></div>
+    <div class="number"><div class="big">132</div><div class="label">源文件</div></div>
+    <div class="number"><div class="big">~34K</div><div class="label">代码行</div></div>
+    <div class="number"><div class="big">15</div><div class="label">React 组件</div></div>
+    <div class="number"><div class="big">28</div><div class="label">内置技能</div></div>
+    <div class="number"><div class="big">7</div><div class="label">安全模块</div></div>
+  </div>
+</section>
+
+<section id="quickstart">
+  <h2>🚀 快速开始</h2>
+  <p class="subtitle">3 行命令，30 秒运行</p>
+  <div class="quickstart">
+    <span class="p"># 克隆 & 安装</span><br>
+    <span class="cmd">git clone</span> https://gitee.com/koko0200/gleanchwah<br>
+    <span class="cmd">cd</span> gleanchwah<br>
+    <span class="cmd">pip install -e .</span><br><br>
+    <span class="p"># 启动 API 服务器</span><br>
+    <span class="cmd">python -m desktop.server.api</span><br>
+    <span class="p"># → http://127.0.0.1:8765</span><br><br>
+    <span class="p"># Docker 一键部署</span><br>
+    <span class="cmd">docker compose up -d</span>
+  </div>
+</section>
+
+<footer>
+  <p>MIT © 2026 <a href="https://gitee.com/koko0200/gleanchwah">拾遗团队</a> · 
+  <a href="https://gitee.com/koko0200/gleanchwah/blob/main/CONTRIBUTING.md">贡献指南</a> · 
+  <a href="https://gitee.com/koko0200/gleanchwah/issues">报告问题</a></p>
+</footer>
+
+</body>
+</html>

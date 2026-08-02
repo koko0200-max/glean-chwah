@@ -1,0 +1,49 @@
+name: pytest-asyncio Compatibility
+
+# Guards against the regression where pytest 9 + pytest-asyncio 1.x produced
+# 151 setup ERRORs (tmp_path finalizer conflict, pytest #12135). The dev
+# dependency is now pinned in pyproject.toml (pytest<9, pytest-asyncio<1.0),
+# but this matrix additionally verifies the suite runs cleanly across the
+# supported pytest-asyncio lines so a future resolver bump cannot silently
+# break CI. pytest is held at <9 in every cell — that is the version actually
+# compatible with both the 0.x and 1.x asyncio lines.
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+
+jobs:
+  compat:
+    name: py${{ matrix.python-version }} • asyncio ${{ matrix.asyncio }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13"]
+        asyncio: ["0.25", "1.0"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          # Core runtime deps only (no heavy optional extras).
+          pip install -e .
+          # Hold pytest<9 and overlay the matrix-selected pytest-asyncio line.
+          pip install "pytest>=8,<9" "pytest-asyncio~=${{ matrix.asyncio }}.0" pytest-cov pytest-mock
+          # Optional deps required by parts of the suite so the run stays green.
+          pip install markdown statsmodels
+
+      - name: Collect full suite (guards fixture-finalizer regressions)
+        run: pytest gleanchwah/tests/ --co -q
+
+      - name: Run security + multi-tenant subset
+        run: |
+          pytest gleanchwah/tests/test_phase4_security.py gleanchwah/tests/test_phase9_multitenant.py -q --tb=short

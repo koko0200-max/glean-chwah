@@ -1,0 +1,74 @@
+{
+  "name": "ecommerce-campaign-pipeline",
+  "description": "电商活动策划流水线：销售数据 → 竞品分析 → 活动策划 → 执行方案",
+  "version": "0.1.0",
+  "trigger": {
+    "type": "manual"
+  },
+  "nodes": [
+    {
+      "id": "sales",
+      "type": "skill",
+      "skill": "db_query",
+      "params": {
+        "sql": "SELECT product, sales_qty, revenue FROM sales_daily WHERE date >= DATE_SUB(NOW(), INTERVAL 30 DAY)"
+      }
+    },
+    {
+      "id": "analyze",
+      "type": "agent",
+      "agent": "ecommerce-operations-specialist",
+      "input_from": "sales",
+      "prompt": "分析近30天销售数据，识别爆款和潜力品"
+    },
+    {
+      "id": "campaign",
+      "type": "agent",
+      "agent": "ecommerce-operations-specialist",
+      "input_from": "analyze",
+      "prompt": "基于销售分析设计促销活动方案，含机制/节奏/预算/ROI预估"
+    },
+    {
+      "id": "chart",
+      "type": "skill",
+      "skill": "chart_gen",
+      "input_from": "sales",
+      "params": {
+        "type": "bar",
+        "title": "近30天销售TOP10"
+      }
+    },
+    {
+      "id": "report",
+      "type": "agent",
+      "agent": "report-writer",
+      "input_from": [
+        "campaign",
+        "chart"
+      ],
+      "prompt": "生成电商活动策划执行方案"
+    }
+  ],
+  "edges": [
+    [
+      "sales",
+      "analyze"
+    ],
+    [
+      "analyze",
+      "campaign"
+    ],
+    [
+      "sales",
+      "chart"
+    ],
+    [
+      "campaign",
+      "report"
+    ],
+    [
+      "chart",
+      "report"
+    ]
+  ]
+}

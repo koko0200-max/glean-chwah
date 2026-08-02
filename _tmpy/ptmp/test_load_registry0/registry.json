@@ -1,0 +1,16 @@
+{
+  "name": "test-hub",
+  "skills": [
+    {
+      "name": "x",
+      "version": "1.0.0",
+      "description": "d",
+      "source_url": "https://e/x",
+      "category": "rag",
+      "tags": [
+        "a",
+        "b"
+      ]
+    }
+  ]
+}

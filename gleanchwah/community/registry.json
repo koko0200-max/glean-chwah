@@ -1,0 +1,235 @@
+{
+  "skills": [
+    {
+      "name": "deep_research",
+      "version": "1.0.0",
+      "description": "Multi-source deep research with iterative evidence gathering and structured report generation",
+      "source_url": "https://github.com/OpenSenseNova/SenseNova-Skills",
+      "category": "research",
+      "tags": ["research", "multi-source", "report", "evidence"],
+      "compatibility": "GleanChwah 0.8+",
+      "author": "adapted from SenseNova-Skills",
+      "license": "MIT"
+    },
+    {
+      "name": "data_analysis",
+      "version": "1.0.0",
+      "description": "Statistical data analysis: profiling, distribution, anomaly detection, financial metrics",
+      "source_url": "https://github.com/liangdabiao/claude-data-analysis",
+      "category": "data",
+      "tags": ["data", "statistics", "anomaly", "financial", "csv"],
+      "compatibility": "GleanChwah 0.8+",
+      "author": "adapted from liangdabiao/claude-data-analysis + coffeefuelbump/csv-data-summarizer",
+      "license": "MIT"
+    },
+    {
+      "name": "code_review",
+      "version": "1.0.0",
+      "description": "Static code review: security audit, complexity analysis, code smell detection",
+      "source_url": "https://github.com/obra/superpowers",
+      "category": "development",
+      "tags": ["code-review", "security", "complexity", "static-analysis"],
+      "compatibility": "GleanChwah 0.8+",
+      "author": "adapted from obra/superpowers + awesome-claude-skills",
+      "license": "MIT"
+    },
+    {
+      "name": "git_workflow",
+      "version": "1.0.0",
+      "description": "Git branch management, smart commits, conflict detection, PR generation",
+      "source_url": "https://github.com/obra/superpowers",
+      "category": "development",
+      "tags": ["git", "branch", "commit", "pr", "workflow"],
+      "compatibility": "GleanChwah 0.8+",
+      "author": "adapted from obra/superpowers git-worktree pattern",
+      "license": "MIT"
+    },
+    {
+      "name": "content_creation",
+      "version": "1.0.0",
+      "description": "Content creation pipeline: ideation, drafting, social media adaptation, multi-platform formatting",
+      "source_url": "https://github.com/JimLiu/baoyu-skills",
+      "category": "content",
+      "tags": ["content", "writing", "social-media", "multi-platform"],
+      "compatibility": "GleanChwah 0.8+",
+      "author": "adapted from JimLiu/baoyu-skills",
+      "license": "MIT"
+    },
+    {
+      "name": "infographic_gen",
+      "version": "1.0.0",
+      "description": "Generate infographic cards: metric cards, comparisons, timelines, visual summaries as HTML/SVG",
+      "source_url": "https://github.com/OpenSenseNova/SenseNova-Skills",
+      "category": "visualization",
+      "tags": ["infographic", "card", "visualization", "html", "svg"],
+      "compatibility": "GleanChwah 0.8+",
+      "author": "adapted from SenseNova-Skills + baoyu-skills",
+      "license": "MIT"
+    },
+    {
+      "name": "text_humanizer",
+      "version": "1.0.0",
+      "description": "Detect and remove AI writing patterns, humanize text for Chinese and English",
+      "source_url": "https://github.com/op7418/Humanizer-zh",
+      "category": "writing",
+      "tags": ["humanizer", "ai-detection", "writing", "chinese", "english"],
+      "compatibility": "GleanChwah 0.8+",
+      "author": "adapted from op7418/Humanizer-zh",
+      "license": "MIT"
+    },
+    {
+      "name": "prompt_engineering",
+      "version": "1.0.0",
+      "description": "Prompt template management, optimization, few-shot examples, and versioning",
+      "source_url": "https://github.com/langchain-ai/langchain",
+      "category": "ai",
+      "tags": ["prompt", "template", "optimization", "few-shot"],
+      "compatibility": "GleanChwah 0.8+",
+      "author": "adapted from LangChain Hub + CrewAI patterns",
+      "license": "MIT"
+    },
+    {
+      "name": "web_inspector",
+      "version": "1.0.0",
+      "description": "Web page inspection: link validation, element checks, accessibility audit, uptime monitoring",
+      "source_url": "https://github.com/Browserbase/skills",
+      "category": "network",
+      "tags": ["web", "inspection", "links", "ssl", "uptime"],
+      "compatibility": "GleanChwah 0.8+",
+      "author": "adapted from Browserbase/skills",
+      "license": "MIT"
+    },
+    {
+      "name": "workflow_builder",
+      "version": "1.0.0",
+      "description": "Multi-step workflow orchestration: sequencing, branching, parallel steps, data passing",
+      "source_url": "https://github.com/crewAIInc/crewAI",
+      "category": "automation",
+      "tags": ["workflow", "orchestration", "automation", "pipeline"],
+      "compatibility": "GleanChwah 0.8+",
+      "author": "adapted from CrewAI + Dify Marketplace + LangChain Hub",
+      "license": "MIT"
+    },
+    {
+      "name": "data_cleanser",
+      "version": "1.0.0",
+      "description": "Data cleaning: missing values, duplicates, type coercion, normalization, outlier treatment",
+      "source_url": "https://github.com/coffeefuelbump/csv-data-summarizer-claude-skill",
+      "category": "data",
+      "tags": ["data-cleaning", "dedup", "normalization", "outliers"],
+      "compatibility": "GleanChwah 0.8+",
+      "author": "adapted from community data-cleansing patterns",
+      "license": "MIT"
+    },
+    {
+      "name": "test_runner",
+      "version": "1.0.0",
+      "description": "Automated test discovery, execution, and regression reporting for Python projects",
+      "source_url": "https://github.com/lackeyjb/playwright-skill",
+      "category": "development",
+      "tags": ["test", "pytest", "regression", "coverage"],
+      "compatibility": "GleanChwah 0.8+",
+      "author": "adapted from lackeyjb/playwright-skill + obra/superpowers TDD",
+      "license": "MIT"
+    },
+    {
+      "name": "security_audit",
+      "version": "1.0.0",
+      "description": "Multi-layer security audit: dependency scan, injection detection, credential leaks, OWASP coverage",
+      "source_url": "https://github.com/affaan-m/everything-claude-code",
+      "category": "security",
+      "tags": ["security", "audit", "vulnerability", "owasp", "credential-leak"],
+      "compatibility": "GleanChwah 0.8+",
+      "author": "adapted from affaan-m/everything-claude-code AgentShield",
+      "license": "MIT"
+    },
+    {
+      "name": "tdd_workflow",
+      "version": "1.0.0",
+      "description": "Test-Driven Development workflow: red-green-refactor cycle with test scaffolding",
+      "source_url": "https://github.com/obra/superpowers",
+      "category": "development",
+      "tags": ["tdd", "testing", "red-green-refactor", "scaffold"],
+      "compatibility": "GleanChwah 0.8+",
+      "author": "adapted from obra/superpowers TDD skill",
+      "license": "MIT"
+    },
+    {
+      "name": "system_debugger",
+      "version": "1.0.0",
+      "description": "Systematic debugging: error classification, root cause analysis, hypothesis testing, fix guidance",
+      "source_url": "https://github.com/obra/superpowers",
+      "category": "development",
+      "tags": ["debugging", "error-analysis", "root-cause", "traceback"],
+      "compatibility": "GleanChwah 0.8+",
+      "author": "adapted from obra/superpowers system-debugging skill",
+      "license": "MIT"
+    },
+    {
+      "name": "marketing_analyzer",
+      "version": "1.0.0",
+      "description": "Marketing analysis: campaign ROI, RFM segmentation, conversion funnel, channel attribution",
+      "source_url": "https://github.com/alirezarezvani/claude-skills",
+      "category": "business",
+      "tags": ["marketing", "rfm", "funnel", "roi", "campaign", "channel"],
+      "compatibility": "GleanChwah 0.8+",
+      "author": "adapted from alirezarezvani/claude-skills marketing category",
+      "license": "MIT"
+    },
+    {
+      "name": "compliance_checker",
+      "version": "1.0.0",
+      "description": "Data compliance: PII detection, data retention, field masking, export regulation checks",
+      "source_url": "https://github.com/alirezarezvani/claude-skills",
+      "category": "compliance",
+      "tags": ["compliance", "pii", "gdpr", "pipl", "data-masking", "retention"],
+      "compatibility": "GleanChwah 0.8+",
+      "author": "adapted from alirezarezvani/claude-skills compliance category",
+      "license": "MIT"
+    },
+    {
+      "name": "knowledge_distiller",
+      "version": "1.0.0",
+      "description": "Extract thinking patterns, decision frameworks, and communication styles from text samples",
+      "source_url": "https://github.com/alchaincyf",
+      "category": "ai",
+      "tags": ["knowledge", "distillation", "personality", "style-extraction"],
+      "compatibility": "GleanChwah 0.8+",
+      "author": "adapted from alchaincyf/* personality distillation pattern",
+      "license": "MIT"
+    },
+    {
+      "name": "continuous_learner",
+      "version": "1.0.0",
+      "description": "Experience accumulation, pattern detection in outcomes, and learning note generation",
+      "source_url": "https://github.com/affaan-m/everything-claude-code",
+      "category": "ai",
+      "tags": ["learning", "experience", "self-improvement", "pattern-detection"],
+      "compatibility": "GleanChwah 0.8+",
+      "author": "adapted from affaan-m/everything-claude-code continuous learning v2",
+      "license": "MIT"
+    },
+    {
+      "name": "report_generator",
+      "version": "1.0.0",
+      "description": "End-to-end report generation: executive summary, analysis sections, charts, export formatting",
+      "source_url": "https://github.com/OpenSenseNova/SenseNova-Skills",
+      "category": "business",
+      "tags": ["report", "production-sales", "inventory", "executive-summary", "office"],
+      "compatibility": "GleanChwah 0.8+",
+      "author": "adapted from SenseNova-Skills + tfriedel/claude-office-skills",
+      "license": "MIT"
+    },
+    {
+      "name": "meeting_summarizer",
+      "version": "1.0.0",
+      "description": "Meeting summary: extract decisions, action items, open questions from transcripts/notes",
+      "source_url": "https://github.com/netease-youdao/lobsterai",
+      "category": "business",
+      "tags": ["meeting", "minutes", "summary", "action-items", "decisions"],
+      "compatibility": "GleanChwah 0.8+",
+      "author": "adapted from netease-youdao/lobsterai meeting skill",
+      "license": "MIT"
+    }
+  ]
+}

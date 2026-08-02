@@ -1,0 +1,17 @@
+{
+  "edges": [
+    {
+      "id": "e:d1",
+      "nodes": [
+        "cross",
+        "document",
+        "hypergraph",
+        "rag",
+        "relation"
+      ],
+      "doc_id": "d1",
+      "weight": 1.0,
+      "metadata": {}
+    }
+  ]
+}

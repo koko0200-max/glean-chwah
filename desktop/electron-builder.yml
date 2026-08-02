@@ -1,0 +1,91 @@
+appId: ai.gleanchwah.desktop
+productName: 拾遗
+copyright: "Copyright © 2026 拾遗团队"
+electronVersion: "33.4.11"
+npmRebuild: false
+icon: build/icon
+
+# Auto-update publisher (GitHub Releases)
+publish:
+  provider: github
+  owner: koko0200
+  repo: gleanchwah
+
+directories:
+  output: release
+  buildResources: build
+
+files:
+  - electron/**/*
+  - ui/dist/**/*
+  - "!build/**"
+
+# Self-contained Python runtime — either PyInstaller onefile or embedded Python.
+# Built by: python tools/build_desktop_runtime.py  (PyInstaller)
+#       or: python tools/build_embedded_runtime.py  (embedded Python, recommended)
+extraResources:
+  - from: ./dist_runtime/
+    to: server/
+    filter:
+      - "gleanchwah-server*"
+      - "python-embed/**/*"
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  artifactName: 拾遗-${version}-Setup-${arch}.${ext}
+  compression: store
+  # ── Code signing (§5.6) ───────────────────────────────────────────────────
+  # Inert by default → local/dev builds stay UNSIGNED. In CI (desktop-build.yml),
+  # when WIN_CODESIGN_CERT_FILE secret is present, the `signtoolOptions` block
+  # below is injected (PFX decoded to a temp file, path in WIN_CERT_PATH).
+  # Not declared here so unsigned/downgrade builds never fail for missing creds.
+  # WIN_SIGN_PLACEHOLDER
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  perMachine: false
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: 拾遗
+  uninstallDisplayName: 拾遗 AI Agent 框架
+  language: 2052
+  warningsAsErrors: false
+
+linux:
+  target:
+    - target: AppImage
+      arch:
+        - x64
+    - target: deb
+      arch:
+        - x64
+  category: Development
+  icon: build/icon.png
+  artifactName: 拾遗-${version}-${arch}.${ext}
+
+mac:
+  target:
+    - target: dmg
+      arch:
+        - x64
+        - arm64
+  category: public.app-category.developer-tools
+  icon: build/icon.icns
+  artifactName: 拾遗-${version}-${arch}.${ext}
+  # ── Code signing + notarization (§5.6) ─────────────────────────────────────
+  # `identity` is env-gated: empty → UNSIGNED dev build; set to the
+  # "Developer ID Application" identity in CI to sign. `hardenedRuntime` and
+  # gatekeeperAssess only take effect during signing, so they are safe to keep
+  # on unconditionally. Notarization is NOT declared here on purpose — it is
+  # injected by CI (Enable notarization step) ONLY when MAC_NOTARIZE_* secrets
+  # are present, so unsigned/downgrade builds never fail for missing creds.
+  identity: ${env.MAC_CODESIGN_IDENTITY}
+  hardenedRuntime: true
+  gatekeeperAssess: false
+  entitlements: build/entitlements.mac.plist
+  entitlementsInherit: build/entitlements.mac.inherit.plist
+  # NOTARIZE_PLACEHOLDER

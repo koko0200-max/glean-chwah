@@ -1,0 +1,10 @@
+{
+  "name": "pm",
+  "version": "1.0.0",
+  "description": "Product management: requirements, roadmaps, stakeholder communication, and prioritization",
+  "skills": [
+    "prd_writer", "roadmap_planner", "user_story_refiner", "sprint_planner",
+    "stakeholder_updater", "competitive_analyzer", "feature_prioritizer"
+  ],
+  "icon": "📋"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "test-agent",
+  "description": "Test Agent",
+  "role": "Tester",
+  "goal": "Test everything",
+  "backstory": "A test agent",
+  "skills": [
+    "calculator"
+  ],
+  "system_prompt": "You are a test agent.",
+  "temperature": 0.3,
+  "max_tool_rounds": 5,
+  "use_native_fc": true,
+  "tags": [
+    "test"
+  ],
+  "version": "0.1.0",
+  "author": "tester"
+}

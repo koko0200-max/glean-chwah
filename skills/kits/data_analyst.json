@@ -1,0 +1,10 @@
+{
+  "name": "data_analyst",
+  "version": "1.0.0",
+  "description": "Data analysis and visualization: query, clean, analyze, and present data",
+  "skills": [
+    "sql_querier", "data_cleaner", "statistical_analyzer", "visualization_builder",
+    "report_generator", "excel_processor", "anomaly_detector"
+  ],
+  "icon": "📊"
+}

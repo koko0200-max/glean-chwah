@@ -1,0 +1,23 @@
+{
+  "name": "database",
+  "description": "数据库 MCP 服务器 — 支持 MySQL/PostgreSQL/SQLite",
+  "command": [
+    "python",
+    "-m",
+    "mcp_database"
+  ],
+  "transport": "stdio",
+  "tools": [
+    "query",
+    "list_tables",
+    "describe_table",
+    "execute"
+  ],
+  "config": {
+    "driver": "sqlite",
+    "connection_string": "example.db"
+  },
+  "install": "pip install mcp-database",
+  "license": "MIT",
+  "version": "0.1.0"
+}

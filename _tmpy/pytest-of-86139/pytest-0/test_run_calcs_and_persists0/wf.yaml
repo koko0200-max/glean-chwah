@@ -1,0 +1,16 @@
+
+name: test-wf
+description: unit test workflow
+nodes:
+  - name: calc
+    type: skill
+    skill: calculator
+    args: {expression: "6 * 7"}
+  - name: transform
+    type: transform
+    expr: "42 + 1"
+    depends_on: [calc]
+  - name: summarize
+    type: prompt
+    prompt: "result={{ calc.output }}"
+    depends_on: [calc, transform]

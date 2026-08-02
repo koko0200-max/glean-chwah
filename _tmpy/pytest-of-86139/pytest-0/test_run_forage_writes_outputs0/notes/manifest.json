@@ -1,0 +1,42 @@
+{
+  "spec": "retry pattern",
+  "ts": "20260730T180002Z",
+  "provider": "fake",
+  "count": 2,
+  "notes": [
+    {
+      "name": "forage-gitee-octo-cool",
+      "source": "gitee",
+      "kind": "code",
+      "title": "octo/cool",
+      "url": "http://example.com/octo/cool/src/retry.py",
+      "language": "py",
+      "patterns": [
+        "retry",
+        "circuit breaker",
+        "backoff"
+      ],
+      "note": "C:\\Users\\86139\\CodeBuddy\\20260728232335\\glean-chwah\\_tmpy\\pytest-of-86139\\pytest-0\\test_run_forage_writes_outputs0\\notes\\forage-gitee-octo-cool.md",
+      "gate": "ACCEPT"
+    },
+    {
+      "name": "forage-wechat-agent",
+      "source": "wechat",
+      "kind": "article",
+      "title": "自我进化 Agent 架构",
+      "url": "https://mp.weixin.qq.com/s/abc123",
+      "language": "zh",
+      "patterns": [
+        "lineage",
+        "自我进化",
+        "反思",
+        "蒸馏",
+        "技能",
+        "血缘",
+        "lineage"
+      ],
+      "note": "C:\\Users\\86139\\CodeBuddy\\20260728232335\\glean-chwah\\_tmpy\\pytest-of-86139\\pytest-0\\test_run_forage_writes_outputs0\\notes\\forage-wechat-agent.md",
+      "gate": "ACCEPT"
+    }
+  ]
+}

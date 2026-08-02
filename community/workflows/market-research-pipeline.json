@@ -1,0 +1,79 @@
+{
+  "name": "market-research-pipeline",
+  "description": "市场调研流水线：行业数据 → 竞品分析 → 用户洞察 → 战略建议报告",
+  "version": "0.1.0",
+  "trigger": {
+    "type": "manual"
+  },
+  "nodes": [
+    {
+      "id": "industry",
+      "type": "skill",
+      "skill": "db_query",
+      "params": {
+        "sql": "SELECT * FROM industry_data WHERE sector = '{sector}'"
+      }
+    },
+    {
+      "id": "competitors",
+      "type": "skill",
+      "skill": "data_table",
+      "params": {
+        "operation": "load",
+        "source": "{competitor_file}"
+      }
+    },
+    {
+      "id": "analyze",
+      "type": "agent",
+      "agent": "market-researcher",
+      "input_from": [
+        "industry",
+        "competitors"
+      ],
+      "prompt": "分析行业数据和竞争格局，给出市场洞察"
+    },
+    {
+      "id": "chart",
+      "type": "skill",
+      "skill": "chart_gen",
+      "input_from": "industry",
+      "params": {
+        "type": "line",
+        "title": "行业增长趋势"
+      }
+    },
+    {
+      "id": "report",
+      "type": "agent",
+      "agent": "report-writer",
+      "input_from": [
+        "analyze",
+        "chart"
+      ],
+      "prompt": "生成市场调研报告，包含行业概览、竞争格局、用户洞察和战略建议"
+    }
+  ],
+  "edges": [
+    [
+      "industry",
+      "analyze"
+    ],
+    [
+      "competitors",
+      "analyze"
+    ],
+    [
+      "industry",
+      "chart"
+    ],
+    [
+      "analyze",
+      "report"
+    ],
+    [
+      "chart",
+      "report"
+    ]
+  ]
+}

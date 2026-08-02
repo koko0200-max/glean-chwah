@@ -1,0 +1,20 @@
+# Issue Template Configuration for GleanChwah
+# https://gitee.com/koko0200/glean-chwah/issues
+
+# Blank issues are disabled — redirect to templates
+blank_issues_enabled: false
+
+# Contact links shown on the new issue page
+contact_links:
+  - name: 💬 微信群（快速求助）
+    url: https://github.com/koko0200/glean-chwah#-社区与支持
+    about: 加微信助手 gleanchwah-bot，备注「进群」（响应最快）
+  - name: 🔵 QQ 群（备用通道）
+    url: https://github.com/koko0200/glean-chwah#-社区与支持
+    about: QQ 群号 123456789（密码：gleanchwah）
+  - name: 🔒 安全漏洞报告
+    url: SECURITY.md
+    about: 私下报告漏洞，72 小时内响应承诺
+
+# Available templates
+# (Defined separately in *.md files in this directory)

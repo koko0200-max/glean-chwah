@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0e17"/>
+      <stop offset="100%" stop-color="#141b2d"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="1.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="128" height="128" rx="20" fill="url(#bg)"/>
+
+  <!-- hull -->
+  <path d="M 16 70 Q 40 90, 64 90 Q 88 90, 112 68 Q 115 63, 113 60"
+        fill="none" stroke="#1a6dd4" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 17 70 Q 40 87, 64 87 Q 88 87, 110 66 L 108 62 Q 88 80, 64 81 Q 40 81, 19 68 Z"
+        fill="#1a6dd4" opacity="0.4"/>
+
+  <!-- mast -->
+  <line x1="64" y1="85" x2="64" y2="22" stroke="#e8eef4" stroke-width="2" opacity="0.6"/>
+
+  <!-- sail nodes (simplified) -->
+  <g fill="#33d1da" opacity="0.85">
+    <circle cx="44" cy="34" r="3" filter="url(#glow)"/>
+    <circle cx="64" cy="28" r="4" filter="url(#glow)"/>
+    <circle cx="84" cy="34" r="3" filter="url(#glow)"/>
+    
+    <rect x="40" y="46" width="8" height="8" rx="2"/>
+    <rect x="60" y="42" width="8" height="8" rx="2"/>
+    <rect x="80" y="46" width="8" height="8" rx="2"/>
+    
+    <circle cx="48" cy="64" r="3.5" filter="url(#glow)"/>
+    <circle cx="64" cy="60" r="4.5" filter="url(#glow)"/>
+    <circle cx="80" cy="64" r="3.5" filter="url(#glow)"/>
+  </g>
+
+  <!-- connections -->
+  <g stroke="#33d1da" stroke-width="0.8" opacity="0.2">
+    <line x1="44" y1="34" x2="64" y2="28"/>
+    <line x1="64" y1="28" x2="84" y2="34"/>
+    <line x1="40" y1="46" x2="60" y2="42"/>
+    <line x1="60" y1="42" x2="80" y2="46"/>
+    <line x1="48" y1="64" x2="64" y2="60"/>
+    <line x1="64" y1="60" x2="80" y2="64"/>
+    <line x1="44" y1="34" x2="40" y2="46"/>
+    <line x1="64" y1="28" x2="60" y2="42"/>
+    <line x1="84" y1="34" x2="80" y2="46"/>
+    <line x1="40" y1="46" x2="48" y2="64"/>
+    <line x1="60" y1="42" x2="64" y2="60"/>
+    <line x1="80" y1="46" x2="80" y2="64"/>
+  </g>
+
+  <!-- spark -->
+  <polygon points="64,10 66,17 73,19 66,21 64,28 62,21 55,19 62,17"
+           fill="#f5a623" opacity="0.9" filter="url(#glow)"/>
+
+  <!-- bow dot -->
+  <circle cx="114" cy="61" r="2" fill="#f5a623"/>
+</svg>

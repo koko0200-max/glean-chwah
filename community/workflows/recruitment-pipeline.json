@@ -1,0 +1,73 @@
+{
+  "name": "recruitment-pipeline",
+  "description": "招聘流程流水线：岗位分析 → JD生成 → 面试指南 → 评估表",
+  "version": "0.1.0",
+  "trigger": {
+    "type": "manual"
+  },
+  "nodes": [
+    {
+      "id": "analyze",
+      "type": "agent",
+      "agent": "hr-specialist",
+      "prompt": "分析岗位需求，构建能力模型"
+    },
+    {
+      "id": "jd",
+      "type": "agent",
+      "agent": "hr-specialist",
+      "input_from": "analyze",
+      "prompt": "基于能力模型生成结构化岗位说明书"
+    },
+    {
+      "id": "interview",
+      "type": "agent",
+      "agent": "hr-specialist",
+      "input_from": "analyze",
+      "prompt": "设计结构化面试指南和评分表"
+    },
+    {
+      "id": "calendar",
+      "type": "skill",
+      "skill": "calendar",
+      "input_from": "jd",
+      "params": {
+        "action": "schedule_interviews"
+      }
+    },
+    {
+      "id": "report",
+      "type": "skill",
+      "skill": "doc_processing",
+      "input_from": [
+        "jd",
+        "interview"
+      ],
+      "params": {
+        "format": "docx"
+      }
+    }
+  ],
+  "edges": [
+    [
+      "analyze",
+      "jd"
+    ],
+    [
+      "analyze",
+      "interview"
+    ],
+    [
+      "jd",
+      "calendar"
+    ],
+    [
+      "jd",
+      "report"
+    ],
+    [
+      "interview",
+      "report"
+    ]
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "current_step": "done",
+  "selected_provider": null,
+  "api_key_verified": false,
+  "selected_kit": "analytics",
+  "history": [
+    "choose_kit:analytics"
+  ]
+}

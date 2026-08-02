@@ -1,0 +1,7 @@
+name: report-scheduler
+version: 1.0.0
+description: 定时报表生成器 — 周报/月报/异常报告
+author: 拾遗团队
+entry_point: report_scheduler.plugin:ReportScheduler
+dependencies: []
+min_gleanchwah_version: "0.7.0"

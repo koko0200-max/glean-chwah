@@ -1,0 +1,22 @@
+{
+  "name": "mcp-server-generator",
+  "description": "MCP 服务器生成器 — 根据规格自动创建和配置 MCP 服务器",
+  "command": [
+    "python",
+    "-m",
+    "mcp_generator"
+  ],
+  "transport": "stdio",
+  "tools": [
+    "create_server",
+    "configure",
+    "deploy",
+    "generate_docs"
+  ],
+  "config": {
+    "template": "default"
+  },
+  "install": "pip install mcp-generator",
+  "license": "MIT",
+  "version": "0.1.0"
+}

@@ -1,0 +1,22 @@
+{
+  "name": "brave-search",
+  "description": "Brave Search MCP — 隐私优先的网页搜索",
+  "command": [
+    "python",
+    "-m",
+    "mcp_brave_search"
+  ],
+  "transport": "stdio",
+  "tools": [
+    "web_search",
+    "local_search",
+    "image_search",
+    "news_search"
+  ],
+  "config": {
+    "api_key_env": "BRAVE_API_KEY"
+  },
+  "install": "pip install mcp-brave-search",
+  "license": "MIT",
+  "version": "0.1.0"
+}

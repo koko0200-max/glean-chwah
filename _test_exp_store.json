@@ -1,0 +1,46 @@
+[
+  {
+    "id": "exp_0001",
+    "timestamp": "2026-08-01 13:28:24",
+    "task": "数据分析任务",
+    "skill": "data_analysis",
+    "outcome": "success",
+    "duration": 15,
+    "error": "",
+    "notes": "",
+    "tags": []
+  },
+  {
+    "id": "exp_0002",
+    "timestamp": "2026-08-01 13:28:24",
+    "task": "代码审查",
+    "skill": "code_review",
+    "outcome": "failure",
+    "duration": 30,
+    "error": "ModuleNotFoundError",
+    "notes": "",
+    "tags": []
+  },
+  {
+    "id": "exp_0003",
+    "timestamp": "2026-08-01 13:28:54",
+    "task": "数据分析任务",
+    "skill": "data_analysis",
+    "outcome": "success",
+    "duration": 15,
+    "error": "",
+    "notes": "",
+    "tags": []
+  },
+  {
+    "id": "exp_0004",
+    "timestamp": "2026-08-01 13:28:54",
+    "task": "代码审查",
+    "skill": "code_review",
+    "outcome": "failure",
+    "duration": 30,
+    "error": "ModuleNotFoundError",
+    "notes": "",
+    "tags": []
+  }
+]

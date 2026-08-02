@@ -1,0 +1,8 @@
+name: data-quality-gate
+version: 1.0.0
+description: 数据质量门禁 — 入库前校验完整性/准确性/一致性
+author: 拾遗团队
+entry_point: data_quality_gate.plugin:DataQualityGate
+dependencies:
+  - pandas>=2.0
+min_gleanchwah_version: "0.7.0"

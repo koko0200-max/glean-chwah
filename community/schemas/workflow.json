@@ -1,0 +1,56 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://gitee.com/koko0200/glean-chwah/community/schemas/workflow.json",
+  "title": "GleanChwah Community Workflow",
+  "description": "Schema for workflow definitions published in the GleanChwah community hub.",
+  "type": "object",
+  "required": ["name", "description", "version", "nodes", "edges"],
+  "additionalProperties": true,
+  "properties": {
+    "name": { "type": "string", "minLength": 1, "pattern": "^[a-z0-9-]+$" },
+    "description": { "type": "string", "minLength": 1 },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "trigger": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": { "type": "string", "enum": ["schedule", "event", "manual"] },
+        "cron": { "type": "string", "minLength": 1 },
+        "event": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": true
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "type"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "type": { "type": "string", "enum": ["skill", "agent", "condition", "trigger"] },
+          "skill": { "type": "string", "minLength": 1 },
+          "agent": { "type": "string", "minLength": 1 },
+          "params": { "type": "object" },
+          "input_from": {
+            "oneOf": [
+              { "type": "string", "minLength": 1 },
+              { "type": "array", "items": { "type": "string", "minLength": 1 } }
+            ]
+          },
+          "prompt": { "type": "string", "minLength": 1 }
+        },
+        "additionalProperties": true
+      },
+      "minItems": 1
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": { "type": "string", "minLength": 1 },
+        "minItems": 2,
+        "maxItems": 2
+      }
+    }
+  }
+}

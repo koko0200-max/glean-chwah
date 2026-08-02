@@ -1,0 +1,2 @@
+# PEP 561 marker — this package ships type hints.
+# Lets downstream type-checkers (mypy/pyright) see our annotations.

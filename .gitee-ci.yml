@@ -1,0 +1,73 @@
+# Gitee CI 流水线配置
+# 触发：push 到 master/develop 或 PR
+stages:
+  - lint
+  - test
+  - security
+  - sbom
+
+# ---------- Lint 阶段 ----------
+lint:
+  stage: lint
+  image: python:3.12-slim
+  script:
+    - pip install ruff mypy
+    - ruff check gleanchwah/ --output-format=github
+    - ruff format --check gleanchwah/
+    - mypy gleanchwah/ --ignore-missing-imports
+  only:
+    - branches
+    - merge_requests
+
+# ---------- 测试阶段 ----------
+test:
+  stage: test
+  image: python:3.12-slim
+  script:
+    - pip install -r requirements-dev.txt
+    - pip install -e .
+    - pytest gleanchwah/tests/ -v --cov=gleanchwah --cov-report=xml --cov-report=term --junitxml=report.xml
+  coverage: '/TOTAL.*\s+(\d+%)$/'
+  artifacts:
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: coverage.xml
+      junit: report.xml
+  only:
+    - branches
+    - merge_requests
+
+# ---------- 安全扫描阶段 ----------
+security:
+  stage: security
+  image: python:3.12-slim
+  script:
+    - pip install bandit safety
+    - bandit -r gleanchwah/ -f json -o bandit-report.json || true
+    - bandit -r gleanchwah/ -ll  # 仅报中高危
+    - safety check --json > safety-report.json || true
+    - safety check
+  artifacts:
+    paths:
+      - bandit-report.json
+      - safety-report.json
+    when: always
+  only:
+    - branches
+    - merge_requests
+
+# ---------- SBOM 生成阶段 ----------
+sbom:
+  stage: sbom
+  image: python:3.12-slim
+  script:
+    - pip install cyclonedx-bom
+    - cyclonedx-py environment -o sbom.json --format json .venv || cyclonedx-py requirements -o sbom.json requirements.txt
+    - echo "SBOM 生成完成: sbom.json"
+  artifacts:
+    paths:
+      - sbom.json
+  only:
+    - tags
+    - master

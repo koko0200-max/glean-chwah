@@ -1,0 +1,53 @@
+{
+  "name": "content-moderation",
+  "description": "内容审核流水线 — 文本检测 → 分类 → 风险评估 → 处置建议",
+  "version": "0.1.0",
+  "trigger": {
+    "type": "manual"
+  },
+  "nodes": [
+    {
+      "id": "load",
+      "type": "skill",
+      "skill": "file_operations",
+      "params": {
+        "action": "read"
+      }
+    },
+    {
+      "id": "classify",
+      "type": "agent",
+      "agent": "default",
+      "input_from": "load",
+      "prompt": "对内容进行分类：正常/敏感/违规"
+    },
+    {
+      "id": "risk",
+      "type": "agent",
+      "agent": "default",
+      "input_from": "classify",
+      "prompt": "评估违规严重程度和影响范围"
+    },
+    {
+      "id": "action",
+      "type": "agent",
+      "agent": "default",
+      "input_from": "risk",
+      "prompt": "给出处置建议：通过/警告/删除/上报"
+    }
+  ],
+  "edges": [
+    [
+      "load",
+      "classify"
+    ],
+    [
+      "classify",
+      "risk"
+    ],
+    [
+      "risk",
+      "action"
+    ]
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "analytics",
+  "version": "1.0.0",
+  "description": "Glean analytics: operator-matrix diagnostics, forecasting review, and auto-orchestrated insight generation",
+  "skills": [
+    "analytics_orchestrator",
+    "analytics_diagnose",
+    "analytics_forecast"
+  ],
+  "icon": "📈"
+}

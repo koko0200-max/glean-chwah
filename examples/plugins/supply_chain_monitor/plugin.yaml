@@ -1,0 +1,8 @@
+name: supply-chain-monitor
+version: 1.0.0
+description: 供应链指标监控 — 缺货+运费异常告警
+author: 拾遗团队
+entry_point: supply_chain_monitor.plugin:SupplyChainMonitor
+dependencies:
+  - pandas>=2.0
+min_gleanchwah_version: "0.7.0"

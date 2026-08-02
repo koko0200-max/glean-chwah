@@ -1,0 +1,42 @@
+{
+  "name": "flowchart-generator",
+  "description": "自然语言生成流程图 — 将文本描述转换为 Mermaid 流程图",
+  "version": "0.1.0",
+  "trigger": {
+    "type": "manual"
+  },
+  "nodes": [
+    {
+      "id": "input",
+      "type": "skill",
+      "skill": "knowledge_base",
+      "params": {}
+    },
+    {
+      "id": "generate",
+      "type": "agent",
+      "agent": "default",
+      "input_from": "input",
+      "prompt": "将以下描述转换为 Mermaid 流程图语法"
+    },
+    {
+      "id": "render",
+      "type": "skill",
+      "skill": "chart_gen",
+      "input_from": "generate",
+      "params": {
+        "type": "mermaid"
+      }
+    }
+  ],
+  "edges": [
+    [
+      "input",
+      "generate"
+    ],
+    [
+      "generate",
+      "render"
+    ]
+  ]
+}

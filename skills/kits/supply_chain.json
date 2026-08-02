@@ -1,0 +1,11 @@
+{
+  "name": "supply_chain",
+  "version": "1.0.0",
+  "description": "Supply chain & procurement: inventory tracking, supplier management, order analysis, and logistics monitoring",
+  "skills": [
+    "inventory_tracker", "supplier_analyzer", "order_reconciler",
+    "logistics_monitor", "procurement_optimizer", "demand_forecaster",
+    "contract_analyzer"
+  ],
+  "icon": "📦"
+}

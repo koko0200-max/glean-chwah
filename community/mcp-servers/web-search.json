@@ -1,0 +1,22 @@
+{
+  "name": "web-search",
+  "description": "网页搜索 MCP 服务器 — 支持 Google/Bing/DuckDuckGo",
+  "command": [
+    "python",
+    "-m",
+    "mcp_websearch"
+  ],
+  "transport": "stdio",
+  "tools": [
+    "search",
+    "fetch_page",
+    "extract_text"
+  ],
+  "config": {
+    "default_engine": "duckduckgo",
+    "max_results": 10
+  },
+  "install": "pip install mcp-websearch",
+  "license": "MIT",
+  "version": "0.1.0"
+}

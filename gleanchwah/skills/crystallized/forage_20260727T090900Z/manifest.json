@@ -1,0 +1,15 @@
+{
+  "generated_at": "2026-07-27T09:09:00Z",
+  "query": "4篇微信文：bb-browser / MiroFish / Hyper Extract / GitHub周榜 学习参考应用到拾遗",
+  "provider": "wechat-manual",
+  "items": [
+    {
+      "source": "wechat",
+      "kind": "article",
+      "title": "4篇微信文中的 Agent 自进化可复用模式",
+      "url": "https://mp.weixin.qq.com/s/ybxrkX0TB8PaLm7t6jeT0A",
+      "note": "gleanchwah/skills/crystallized/forage_20260727T090900Z/forage-4wechat-agent-patterns.md",
+      "patterns": ["browser-as-api", "multi-agent-sim", "hypergraph-rag", "code-context-graph", "quality-gate", "llm-provider-fallback"]
+    }
+  ]
+}

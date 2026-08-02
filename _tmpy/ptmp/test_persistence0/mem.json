@@ -1,0 +1,47 @@
+{
+  "threads": [
+    {
+      "id": "e5a33db4",
+      "title": "持久化",
+      "parent_id": null,
+      "entries": [],
+      "insight_ids": [],
+      "status": "open",
+      "created_at": "2026-07-31T02:46:38.470378+00:00"
+    }
+  ],
+  "learnings": [
+    {
+      "key": "k",
+      "insight": {
+        "id": "i1",
+        "title": "测试洞察",
+        "method": "",
+        "claim": {
+          "text": "发现异常",
+          "confidence": 0.9,
+          "severity": "high"
+        },
+        "evidence": [
+          {
+            "source": "t",
+            "description": "d",
+            "value": null,
+            "detail": {}
+          }
+        ],
+        "recommendations": [
+          {
+            "action": "核查",
+            "rationale": "",
+            "priority": 1
+          }
+        ],
+        "related": [],
+        "meta": {}
+      },
+      "promoted_at": "2026-07-31T02:46:38.470378+00:00",
+      "thread_id": "e5a33db4"
+    }
+  ]
+}

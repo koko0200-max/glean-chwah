@@ -1,0 +1,10 @@
+{
+  "skills": [
+    {
+      "name": "test_skill",
+      "version": "1.2.3",
+      "description": "demo",
+      "source_url": "file://x"
+    }
+  ]
+}

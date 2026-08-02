@@ -1,0 +1,80 @@
+{
+  "name": "risk-assessment-pipeline",
+  "description": "企业风控评估流水线：采集财务数据 → 定量分析 → 定性评估 → 生成评级报告",
+  "version": "0.1.0",
+  "trigger": {
+    "type": "manual"
+  },
+  "nodes": [
+    {
+      "id": "fetch",
+      "type": "skill",
+      "skill": "db_query",
+      "params": {
+        "sql": "SELECT * FROM financial_statements WHERE company = '{company}' ORDER BY year DESC"
+      }
+    },
+    {
+      "id": "ratios",
+      "type": "skill",
+      "skill": "data_table",
+      "input_from": "fetch",
+      "params": {
+        "operation": "compute_ratios"
+      }
+    },
+    {
+      "id": "quantify",
+      "type": "agent",
+      "agent": "financial-risk-analyst",
+      "input_from": [
+        "fetch",
+        "ratios"
+      ],
+      "prompt": "基于财务数据和比率进行定量风险分析"
+    },
+    {
+      "id": "qualify",
+      "type": "agent",
+      "agent": "legal-compliance-reviewer",
+      "input_from": "fetch",
+      "prompt": "审查该企业的合规风险"
+    },
+    {
+      "id": "report",
+      "type": "agent",
+      "agent": "report-writer",
+      "input_from": [
+        "quantify",
+        "qualify"
+      ],
+      "prompt": "综合定量和定性分析，生成企业风险评估报告，包含信用评级和授信建议"
+    }
+  ],
+  "edges": [
+    [
+      "fetch",
+      "ratios"
+    ],
+    [
+      "fetch",
+      "quantify"
+    ],
+    [
+      "ratios",
+      "quantify"
+    ],
+    [
+      "fetch",
+      "qualify"
+    ],
+    [
+      "quantify",
+      "report"
+    ],
+    [
+      "qualify",
+      "report"
+    ]
+  ]
+}

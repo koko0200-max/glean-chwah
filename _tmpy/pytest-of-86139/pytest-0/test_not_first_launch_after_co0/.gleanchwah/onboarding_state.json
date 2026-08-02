@@ -1,0 +1,10 @@
+{
+  "current_step": "done",
+  "selected_provider": null,
+  "api_key_verified": false,
+  "selected_kit": "data_analyst",
+  "history": [
+    "choose_kit:data_analyst",
+    "complete"
+  ]
+}

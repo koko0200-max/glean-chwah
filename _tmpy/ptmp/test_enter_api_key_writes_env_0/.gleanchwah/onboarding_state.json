@@ -1,0 +1,10 @@
+{
+  "current_step": "test_connection",
+  "selected_provider": "glm",
+  "api_key_verified": false,
+  "selected_kit": null,
+  "history": [
+    "choose_provider:glm",
+    "enter_api_key:GLM_API_KEY=***"
+  ]
+}

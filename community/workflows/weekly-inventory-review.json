@@ -1,0 +1,15 @@
+{
+  "name": "weekly-inventory-review",
+  "description": "周度库存回顾：ABC分类 → 呆滞识别 → 周转分析 → 优化建议 → 报告",
+  "version": "0.1.0",
+  "trigger": {"type": "schedule", "cron": "0 9 * * 1"},
+  "nodes": [
+    {"id": "abc", "type": "skill", "skill": "db_query", "params": {"sql": "SELECT sku, sales_amount FROM inventory_weekly ORDER BY sales_amount DESC"}},
+    {"id": "stagnant", "type": "skill", "skill": "db_query", "params": {"sql": "SELECT sku, last_sale_date FROM inventory WHERE last_sale_date < DATE_SUB(NOW(), INTERVAL 90 DAY)"}},
+    {"id": "turnover", "type": "skill", "skill": "data_table", "params": {"operation": "pivot", "values": "inventory_value", "index": "category", "aggfunc": "sum"}},
+    {"id": "analyze", "type": "agent", "agent": "supply-chain-analyst", "input_from": ["abc", "stagnant", "turnover"], "prompt": "综合分析ABC分类、呆滞库存和周转数据，给出优化建议"},
+    {"id": "chart", "type": "skill", "skill": "chart_gen", "input_from": "turnover", "params": {"type": "pie", "title": "库存品类分布"}},
+    {"id": "report", "type": "agent", "agent": "report-writer", "input_from": ["analyze", "chart"], "prompt": "生成本周库存回顾报告"}
+  ],
+  "edges": [["abc", "analyze"], ["stagnant", "analyze"], ["turnover", "analyze"], ["turnover", "chart"], ["analyze", "report"], ["chart", "report"]]
+}

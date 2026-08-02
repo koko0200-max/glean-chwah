@@ -1,0 +1,4 @@
+{"ts": "20260730T180253Z", "skill_name": "foo", "stage": "foraged", "origin_url": "https://x/1", "origin_title": null, "source": null, "kind": null, "skill_file": null, "branch": null, "commit_sha": null, "verdict": null, "note": null}
+{"ts": "20260730T180253Z", "skill_name": "foo", "stage": "crystallized", "origin_url": null, "origin_title": null, "source": null, "kind": null, "skill_file": null, "branch": null, "commit_sha": "abc", "verdict": null, "note": null}
+{"ts": "20260730T180253Z", "skill_name": "foo", "stage": "applied", "origin_url": null, "origin_title": null, "source": null, "kind": null, "skill_file": null, "branch": null, "commit_sha": "def", "verdict": null, "note": null}
+{"ts": "20260730T180253Z", "skill_name": "bar", "stage": "applied", "origin_url": null, "origin_title": null, "source": null, "kind": null, "skill_file": null, "branch": null, "commit_sha": "ghi", "verdict": null, "note": null}

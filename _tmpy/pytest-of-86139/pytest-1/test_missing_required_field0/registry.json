@@ -1,0 +1,9 @@
+{
+  "name": "test-hub",
+  "skills": [
+    {
+      "name": "x",
+      "version": "1.0.0"
+    }
+  ]
+}

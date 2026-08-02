@@ -1,0 +1,1091 @@
+{
+  "name": "GleanChwah Hub",
+  "description": "Community skill registry for 拾遗 GleanChwah — discover, install, and share skills curated by the L0→L2 self-evolution loop.",
+  "owner": {
+    "name": "GleanChwah Maintainers"
+  },
+  "skills": [
+    {
+      "name": "supply-chain-analyst",
+      "version": "0.1.0",
+      "description": "资深供应链分析师 Agent 模板",
+      "source_url": "https://gitee.com/koko0200/glean-chwah/community/agents/supply-chain-analyst.json",
+      "category": "agent",
+      "tags": [
+        "供应链",
+        "缺货",
+        "库存"
+      ],
+      "author": "gleanchwah-team",
+      "license": "MIT"
+    },
+    {
+      "name": "data-scientist",
+      "version": "0.1.0",
+      "description": "数据科学家 Agent 模板",
+      "source_url": "https://gitee.com/koko0200/glean-chwah/community/agents/data-scientist.json",
+      "category": "agent",
+      "tags": [
+        "数据科学",
+        "统计",
+        "建模"
+      ],
+      "author": "gleanchwah-team",
+      "license": "MIT"
+    },
+    {
+      "name": "report-writer",
+      "version": "0.1.0",
+      "description": "报告撰写员 Agent 模板",
+      "source_url": "https://gitee.com/koko0200/glean-chwah/community/agents/report-writer.json",
+      "category": "agent",
+      "tags": [
+        "报告",
+        "文档"
+      ],
+      "author": "gleanchwah-team",
+      "license": "MIT"
+    },
+    {
+      "name": "code-reviewer",
+      "version": "0.1.0",
+      "description": "代码审查员 Agent 模板",
+      "source_url": "https://gitee.com/koko0200/glean-chwah/community/agents/code-reviewer.json",
+      "category": "agent",
+      "tags": [
+        "代码审查",
+        "安全"
+      ],
+      "author": "gleanchwah-team",
+      "license": "MIT"
+    },
+    {
+      "name": "operations-manager",
+      "version": "0.1.0",
+      "description": "运营经理 Agent 模板",
+      "source_url": "https://gitee.com/koko0200/glean-chwah/community/agents/operations-manager.json",
+      "category": "agent",
+      "tags": [
+        "运营",
+        "流程优化"
+      ],
+      "author": "gleanchwah-team",
+      "license": "MIT"
+    },
+    {
+      "name": "daily-shortage-report",
+      "version": "0.1.0",
+      "description": "每日缺货分析报告工作流",
+      "source_url": "https://gitee.com/koko0200/glean-chwah/community/workflows/daily-shortage-report.json",
+      "category": "workflow",
+      "tags": [
+        "缺货",
+        "自动化"
+      ],
+      "author": "gleanchwah-team",
+      "license": "MIT"
+    },
+    {
+      "name": "weekly-inventory-review",
+      "version": "0.1.0",
+      "description": "周度库存回顾工作流",
+      "source_url": "https://gitee.com/koko0200/glean-chwah/community/workflows/weekly-inventory-review.json",
+      "category": "workflow",
+      "tags": [
+        "库存",
+        "自动化"
+      ],
+      "author": "gleanchwah-team",
+      "license": "MIT"
+    },
+    {
+      "name": "data-quality-pipeline",
+      "version": "0.1.0",
+      "description": "数据质量检测流水线",
+      "source_url": "https://gitee.com/koko0200/glean-chwah/community/workflows/data-quality-pipeline.json",
+      "category": "workflow",
+      "tags": [
+        "数据质量"
+      ],
+      "author": "gleanchwah-team",
+      "license": "MIT"
+    },
+    {
+      "name": "report-generation-pipeline",
+      "version": "0.1.0",
+      "description": "报告生成流水线",
+      "source_url": "https://gitee.com/koko0200/glean-chwah/community/workflows/report-generation-pipeline.json",
+      "category": "workflow",
+      "tags": [
+        "报告",
+        "自动化"
+      ],
+      "author": "gleanchwah-team",
+      "license": "MIT"
+    },
+    {
+      "name": "supply-chain-pack",
+      "version": "0.1.0",
+      "description": "供应链管理全套装技能包",
+      "source_url": "https://gitee.com/koko0200/glean-chwah/community/packs/supply-chain-pack.json",
+      "category": "pack",
+      "tags": [
+        "供应链",
+        "全套"
+      ],
+      "author": "gleanchwah-team",
+      "license": "MIT"
+    },
+    {
+      "name": "data-analysis-pack",
+      "version": "0.1.0",
+      "description": "数据分析全套装技能包",
+      "source_url": "https://gitee.com/koko0200/glean-chwah/community/packs/data-analysis-pack.json",
+      "category": "pack",
+      "tags": [
+        "数据分析",
+        "全套"
+      ],
+      "author": "gleanchwah-team",
+      "license": "MIT"
+    },
+    {
+      "name": "developer-pack",
+      "version": "0.1.0",
+      "description": "开发辅助全套装技能包",
+      "source_url": "https://gitee.com/koko0200/glean-chwah/community/packs/developer-pack.json",
+      "category": "pack",
+      "tags": [
+        "开发",
+        "全套"
+      ],
+      "author": "gleanchwah-team",
+      "license": "MIT"
+    },
+    {
+      "name": "shortage-analysis",
+      "version": "0.1.0",
+      "description": "缺货原因分析提示词模板",
+      "source_url": "https://gitee.com/koko0200/glean-chwah/community/prompts/supply-chain/shortage-analysis.md",
+      "category": "prompt",
+      "tags": [
+        "缺货",
+        "供应链"
+      ],
+      "author": "gleanchwah-team",
+      "license": "MIT"
+    },
+    {
+      "name": "demand-forecast",
+      "version": "0.1.0",
+      "description": "需求预测提示词模板",
+      "source_url": "https://gitee.com/koko0200/glean-chwah/community/prompts/supply-chain/demand-forecast.md",
+      "category": "prompt",
+      "tags": [
+        "预测",
+        "供应链"
+      ],
+      "author": "gleanchwah-team",
+      "license": "MIT"
+    },
+    {
+      "name": "sql-generate",
+      "version": "0.1.0",
+      "description": "自然语言转SQL提示词模板",
+      "source_url": "https://gitee.com/koko0200/glean-chwah/community/prompts/data-analysis/sql-generate.md",
+      "category": "prompt",
+      "tags": [
+        "SQL",
+        "数据库"
+      ],
+      "author": "gleanchwah-team",
+      "license": "MIT"
+    },
+    {
+      "name": "code-review",
+      "version": "0.1.0",
+      "description": "代码审查提示词模板",
+      "source_url": "https://gitee.com/koko0200/glean-chwah/community/prompts/developer/code-review.md",
+      "category": "prompt",
+      "tags": [
+        "代码审查"
+      ],
+      "author": "gleanchwah-team",
+      "license": "MIT"
+    },
+    {
+      "name": "filesystem",
+      "version": "0.1.0",
+      "description": "文件系统 MCP 服务器配置",
+      "source_url": "https://gitee.com/koko0200/glean-chwah/community/mcp-servers/filesystem.json",
+      "category": "mcp-server",
+      "tags": [
+        "文件系统",
+        "MCP"
+      ],
+      "author": "gleanchwah-team",
+      "license": "MIT"
+    },
+    {
+      "name": "web-search",
+      "version": "0.1.0",
+      "description": "网页搜索 MCP 服务器配置",
+      "source_url": "https://gitee.com/koko0200/glean-chwah/community/mcp-servers/web-search.json",
+      "category": "mcp-server",
+      "tags": [
+        "搜索",
+        "MCP"
+      ],
+      "author": "gleanchwah-team",
+      "license": "MIT"
+    },
+    {
+      "name": "database",
+      "version": "0.1.0",
+      "description": "数据库 MCP 服务器配置",
+      "source_url": "https://gitee.com/koko0200/glean-chwah/community/mcp-servers/database.json",
+      "category": "mcp-server",
+      "tags": [
+        "数据库",
+        "MCP"
+      ],
+      "author": "gleanchwah-team",
+      "license": "MIT"
+    },
+    {
+      "name": "git",
+      "version": "0.1.0",
+      "description": "Git MCP 服务器配置",
+      "source_url": "https://gitee.com/koko0200/glean-chwah/community/mcp-servers/git.json",
+      "category": "mcp-server",
+      "tags": [
+        "Git",
+        "版本控制",
+        "MCP"
+      ],
+      "author": "gleanchwah-team",
+      "license": "MIT"
+    },
+    {
+      "name": "http-fetch",
+      "version": "0.1.0",
+      "description": "HTTP 请求 MCP 服务器配置",
+      "source_url": "https://gitee.com/koko0200/glean-chwah/community/mcp-servers/http-fetch.json",
+      "category": "mcp-server",
+      "tags": [
+        "HTTP",
+        "网页抓取",
+        "MCP"
+      ],
+      "author": "gleanchwah-team",
+      "license": "MIT"
+    },
+    {
+      "name": "anomaly-explain",
+      "version": "0.1.0",
+      "description": "异常数据原因分析提示词模板",
+      "source_url": "https://gitee.com/koko0200/glean-chwah/community/prompts/data-analysis/anomaly-explain.md",
+      "category": "prompt",
+      "tags": [
+        "异常检测",
+        "数据质量",
+        "根因分析"
+      ],
+      "author": "gleanchwah-team",
+      "license": "MIT"
+    },
+    {
+      "name": "chart-suggest",
+      "version": "0.1.0",
+      "description": "数据可视化方案推荐提示词模板",
+      "source_url": "https://gitee.com/koko0200/glean-chwah/community/prompts/data-analysis/chart-suggest.md",
+      "category": "prompt",
+      "tags": [
+        "可视化",
+        "图表",
+        "数据展示"
+      ],
+      "author": "gleanchwah-team",
+      "license": "MIT"
+    },
+    {
+      "name": "api-design",
+      "version": "0.1.0",
+      "description": "RESTful API 设计文档生成提示词模板",
+      "source_url": "https://gitee.com/koko0200/glean-chwah/community/prompts/developer/api-design.md",
+      "category": "prompt",
+      "tags": [
+        "API",
+        "RESTful",
+        "接口设计"
+      ],
+      "author": "gleanchwah-team",
+      "license": "MIT"
+    },
+    {
+      "name": "test-generate",
+      "version": "0.1.0",
+      "description": "测试用例自动生成提示词模板",
+      "source_url": "https://gitee.com/koko0200/glean-chwah/community/prompts/developer/test-generate.md",
+      "category": "prompt",
+      "tags": [
+        "测试",
+        "单元测试",
+        "测试覆盖"
+      ],
+      "author": "gleanchwah-team",
+      "license": "MIT"
+    },
+    {
+      "name": "contract-review",
+      "version": "0.1.0",
+      "description": "合同条款审查与风险标注提示词模板",
+      "source_url": "https://gitee.com/koko0200/glean-chwah/community/prompts/document/contract-review.md",
+      "category": "prompt",
+      "tags": [
+        "合同",
+        "法务",
+        "风险审查"
+      ],
+      "author": "gleanchwah-team",
+      "license": "MIT"
+    },
+    {
+      "name": "meeting-summary",
+      "version": "0.1.0",
+      "description": "会议纪要自动提取与摘要提示词模板",
+      "source_url": "https://gitee.com/koko0200/glean-chwah/community/prompts/document/meeting-summary.md",
+      "category": "prompt",
+      "tags": [
+        "会议",
+        "纪要",
+        "摘要"
+      ],
+      "author": "gleanchwah-team",
+      "license": "MIT"
+    },
+    {
+      "name": "report-generate",
+      "version": "0.1.0",
+      "description": "数据驱动结构化报告生成提示词模板",
+      "source_url": "https://gitee.com/koko0200/glean-chwah/community/prompts/document/report-generate.md",
+      "category": "prompt",
+      "tags": [
+        "报告",
+        "文档",
+        "自动生成"
+      ],
+      "author": "gleanchwah-team",
+      "license": "MIT"
+    },
+    {
+      "name": "brainstorm",
+      "version": "0.1.0",
+      "description": "结构化头脑风暴创意生成提示词模板",
+      "source_url": "https://gitee.com/koko0200/glean-chwah/community/prompts/general/brainstorm.md",
+      "category": "prompt",
+      "tags": [
+        "创意",
+        "头脑风暴",
+        "方案设计"
+      ],
+      "author": "gleanchwah-team",
+      "license": "MIT"
+    },
+    {
+      "name": "summarize",
+      "version": "0.1.0",
+      "description": "长文本结构化摘要提炼提示词模板",
+      "source_url": "https://gitee.com/koko0200/glean-chwah/community/prompts/general/summarize.md",
+      "category": "prompt",
+      "tags": [
+        "摘要",
+        "提炼",
+        "结构化"
+      ],
+      "author": "gleanchwah-team",
+      "license": "MIT"
+    },
+    {
+      "name": "translate-zh",
+      "version": "0.1.0",
+      "description": "高质量中英互译提示词模板",
+      "source_url": "https://gitee.com/koko0200/glean-chwah/community/prompts/general/translate-zh.md",
+      "category": "prompt",
+      "tags": [
+        "翻译",
+        "中英",
+        "本地化"
+      ],
+      "author": "gleanchwah-team",
+      "license": "MIT"
+    },
+    {
+      "name": "inventory-optimize",
+      "version": "0.1.0",
+      "description": "库存结构优化分析提示词模板",
+      "source_url": "https://gitee.com/koko0200/glean-chwah/community/prompts/supply-chain/inventory-optimize.md",
+      "category": "prompt",
+      "tags": [
+        "库存优化",
+        "安全库存",
+        "ABC分析"
+      ],
+      "author": "gleanchwah-team",
+      "license": "MIT"
+    },
+    {
+      "name": "risk-assessment",
+      "version": "0.1.0",
+      "description": "企业风险评估与预警分析",
+      "source_url": "community/prompts/finance/risk-assessment.md",
+      "category": "prompt",
+      "tags": [
+        "风控",
+        "金融"
+      ],
+      "author": "gleanchwah-team",
+      "license": "MIT"
+    },
+    {
+      "name": "credit-analysis",
+      "version": "0.1.0",
+      "description": "信用评级与授信建议",
+      "source_url": "community/prompts/finance/credit-analysis.md",
+      "category": "prompt",
+      "tags": [
+        "信用评级",
+        "授信"
+      ],
+      "author": "gleanchwah-team",
+      "license": "MIT"
+    },
+    {
+      "name": "investment-brief",
+      "version": "0.1.0",
+      "description": "投资标的快速评估摘要",
+      "source_url": "community/prompts/finance/investment-brief.md",
+      "category": "prompt",
+      "tags": [
+        "投资",
+        "尽调"
+      ],
+      "author": "gleanchwah-team",
+      "license": "MIT"
+    },
+    {
+      "name": "contract-risk",
+      "version": "0.1.0",
+      "description": "合同条款风险审查",
+      "source_url": "community/prompts/legal/contract-risk.md",
+      "category": "prompt",
+      "tags": [
+        "合同审查",
+        "法务"
+      ],
+      "author": "gleanchwah-team",
+      "license": "MIT"
+    },
+    {
+      "name": "compliance-check",
+      "version": "0.1.0",
+      "description": "业务方案合规性检查",
+      "source_url": "community/prompts/legal/compliance-check.md",
+      "category": "prompt",
+      "tags": [
+        "合规",
+        "法规"
+      ],
+      "author": "gleanchwah-team",
+      "license": "MIT"
+    },
+    {
+      "name": "patient-summary",
+      "version": "0.1.0",
+      "description": "患者病历摘要与诊疗时间线",
+      "source_url": "community/prompts/healthcare/patient-summary.md",
+      "category": "prompt",
+      "tags": [
+        "医疗",
+        "病历"
+      ],
+      "author": "gleanchwah-team",
+      "license": "MIT"
+    },
+    {
+      "name": "course-outline",
+      "version": "0.1.0",
+      "description": "课程大纲设计与学习路径规划",
+      "source_url": "community/prompts/education/course-outline.md",
+      "category": "prompt",
+      "tags": [
+        "教育",
+        "课程"
+      ],
+      "author": "gleanchwah-team",
+      "license": "MIT"
+    },
+    {
+      "name": "listing-optimize",
+      "version": "0.1.0",
+      "description": "电商商品详情页优化",
+      "source_url": "community/prompts/ecommerce/listing-optimize.md",
+      "category": "prompt",
+      "tags": [
+        "电商",
+        "SEO"
+      ],
+      "author": "gleanchwah-team",
+      "license": "MIT"
+    },
+    {
+      "name": "campaign-plan",
+      "version": "0.1.0",
+      "description": "电商促销活动策划",
+      "source_url": "community/prompts/ecommerce/campaign-plan.md",
+      "category": "prompt",
+      "tags": [
+        "电商",
+        "促销"
+      ],
+      "author": "gleanchwah-team",
+      "license": "MIT"
+    },
+    {
+      "name": "job-description",
+      "version": "0.1.0",
+      "description": "岗位说明书生成",
+      "source_url": "community/prompts/hr/job-description.md",
+      "category": "prompt",
+      "tags": [
+        "人力资源",
+        "招聘"
+      ],
+      "author": "gleanchwah-team",
+      "license": "MIT"
+    },
+    {
+      "name": "interview-guide",
+      "version": "0.1.0",
+      "description": "结构化面试指南与评分表",
+      "source_url": "community/prompts/hr/interview-guide.md",
+      "category": "prompt",
+      "tags": [
+        "人力资源",
+        "面试"
+      ],
+      "author": "gleanchwah-team",
+      "license": "MIT"
+    },
+    {
+      "name": "financial-risk-analyst",
+      "version": "0.1.0",
+      "description": "金融风控分析师 Agent",
+      "source_url": "community/agents/financial-risk-analyst.json",
+      "category": "agent",
+      "tags": [
+        "金融",
+        "风控"
+      ],
+      "author": "gleanchwah-team",
+      "license": "MIT"
+    },
+    {
+      "name": "legal-compliance-reviewer",
+      "version": "0.1.0",
+      "description": "法务合规审查员 Agent",
+      "source_url": "community/agents/legal-compliance-reviewer.json",
+      "category": "agent",
+      "tags": [
+        "法务",
+        "合规"
+      ],
+      "author": "gleanchwah-team",
+      "license": "MIT"
+    },
+    {
+      "name": "ecommerce-operations-specialist",
+      "version": "0.1.0",
+      "description": "电商运营专家 Agent",
+      "source_url": "community/agents/ecommerce-operations-specialist.json",
+      "category": "agent",
+      "tags": [
+        "电商",
+        "运营"
+      ],
+      "author": "gleanchwah-team",
+      "license": "MIT"
+    },
+    {
+      "name": "hr-specialist",
+      "version": "0.1.0",
+      "description": "人力资源专家 Agent",
+      "source_url": "community/agents/hr-specialist.json",
+      "category": "agent",
+      "tags": [
+        "人力资源",
+        "招聘"
+      ],
+      "author": "gleanchwah-team",
+      "license": "MIT"
+    },
+    {
+      "name": "market-researcher",
+      "version": "0.1.0",
+      "description": "市场调研分析师 Agent",
+      "source_url": "community/agents/market-researcher.json",
+      "category": "agent",
+      "tags": [
+        "市场调研",
+        "竞品"
+      ],
+      "author": "gleanchwah-team",
+      "license": "MIT"
+    },
+    {
+      "name": "project-manager",
+      "version": "0.1.0",
+      "description": "项目经理 Agent",
+      "source_url": "community/agents/project-manager.json",
+      "category": "agent",
+      "tags": [
+        "项目管理",
+        "PMP"
+      ],
+      "author": "gleanchwah-team",
+      "license": "MIT"
+    },
+    {
+      "name": "risk-assessment-pipeline",
+      "version": "0.1.0",
+      "description": "企业风控评估流水线",
+      "source_url": "community/workflows/risk-assessment-pipeline.json",
+      "category": "workflow",
+      "tags": [
+        "风控",
+        "自动化"
+      ],
+      "author": "gleanchwah-team",
+      "license": "MIT"
+    },
+    {
+      "name": "market-research-pipeline",
+      "version": "0.1.0",
+      "description": "市场调研流水线",
+      "source_url": "community/workflows/market-research-pipeline.json",
+      "category": "workflow",
+      "tags": [
+        "市场调研",
+        "自动化"
+      ],
+      "author": "gleanchwah-team",
+      "license": "MIT"
+    },
+    {
+      "name": "ecommerce-campaign-pipeline",
+      "version": "0.1.0",
+      "description": "电商活动策划流水线",
+      "source_url": "community/workflows/ecommerce-campaign-pipeline.json",
+      "category": "workflow",
+      "tags": [
+        "电商",
+        "活动"
+      ],
+      "author": "gleanchwah-team",
+      "license": "MIT"
+    },
+    {
+      "name": "recruitment-pipeline",
+      "version": "0.1.0",
+      "description": "招聘流程流水线",
+      "source_url": "community/workflows/recruitment-pipeline.json",
+      "category": "workflow",
+      "tags": [
+        "招聘",
+        "自动化"
+      ],
+      "author": "gleanchwah-team",
+      "license": "MIT"
+    },
+    {
+      "name": "finance-pack",
+      "version": "0.1.0",
+      "description": "金融风控全套装技能包",
+      "source_url": "community/packs/finance-pack.json",
+      "category": "pack",
+      "tags": [
+        "金融",
+        "全套"
+      ],
+      "author": "gleanchwah-team",
+      "license": "MIT"
+    },
+    {
+      "name": "legal-pack",
+      "version": "0.1.0",
+      "description": "法务合规全套装技能包",
+      "source_url": "community/packs/legal-pack.json",
+      "category": "pack",
+      "tags": [
+        "法务",
+        "全套"
+      ],
+      "author": "gleanchwah-team",
+      "license": "MIT"
+    },
+    {
+      "name": "ecommerce-pack",
+      "version": "0.1.0",
+      "description": "电商运营全套装技能包",
+      "source_url": "community/packs/ecommerce-pack.json",
+      "category": "pack",
+      "tags": [
+        "电商",
+        "全套"
+      ],
+      "author": "gleanchwah-team",
+      "license": "MIT"
+    },
+    {
+      "name": "hr-pack",
+      "version": "0.1.0",
+      "description": "人力资源全套装技能包",
+      "source_url": "community/packs/hr-pack.json",
+      "category": "pack",
+      "tags": [
+        "人力资源",
+        "全套"
+      ],
+      "author": "gleanchwah-team",
+      "license": "MIT"
+    },
+    {
+      "name": "market-research-pack",
+      "version": "0.1.0",
+      "description": "市场调研全套装技能包",
+      "source_url": "community/packs/market-research-pack.json",
+      "category": "pack",
+      "tags": [
+        "市场调研",
+        "全套"
+      ],
+      "author": "gleanchwah-team",
+      "license": "MIT"
+    },
+    {
+      "name": "rag-synthesis",
+      "version": "0.1.0",
+      "description": "RAG 检索增强生成 — 基于知识库检索结果综合回答",
+      "source_url": "community/prompts/supply-chain/rag-synthesis.md",
+      "category": "prompt",
+      "tags": [
+        "RAG",
+        "知识库",
+        "检索"
+      ],
+      "author": "harvested:langchain-hub",
+      "license": "MIT"
+    },
+    {
+      "name": "few-shot-classifier",
+      "version": "0.1.0",
+      "description": "Few-Shot 文本分类 — 基于少量示例进行文本分类",
+      "source_url": "community/prompts/data-analysis/few-shot-classifier.md",
+      "category": "prompt",
+      "tags": [
+        "Few-Shot",
+        "分类",
+        "NLP"
+      ],
+      "author": "harvested:langchain-hub",
+      "license": "MIT"
+    },
+    {
+      "name": "chain-of-thought",
+      "version": "0.1.0",
+      "description": "链式思维推理 — 逐步推理解决复杂问题",
+      "source_url": "community/prompts/general/chain-of-thought.md",
+      "category": "prompt",
+      "tags": [
+        "CoT",
+        "推理",
+        "思维链"
+      ],
+      "author": "harvested:langchain-hub",
+      "license": "MIT"
+    },
+    {
+      "name": "self-critique",
+      "version": "0.1.0",
+      "description": "自我批判 — 生成回答后自我审查并改进",
+      "source_url": "community/prompts/general/self-critique.md",
+      "category": "prompt",
+      "tags": [
+        "自我批判",
+        "质量改进",
+        "反思"
+      ],
+      "author": "harvested:langchain-hub",
+      "license": "MIT"
+    },
+    {
+      "name": "summarization-map-reduce",
+      "version": "0.1.0",
+      "description": "Map-Reduce 摘要 — 长文本分块摘要再合并",
+      "source_url": "community/prompts/document/summarization-map-reduce.md",
+      "category": "prompt",
+      "tags": [
+        "摘要",
+        "Map-Reduce",
+        "长文本"
+      ],
+      "author": "harvested:langchain-hub",
+      "license": "MIT"
+    },
+    {
+      "name": "research-crew-coordinator",
+      "version": "0.1.0",
+      "description": "Research Crew Coordinator Agent",
+      "source_url": "community/agents/research-crew-coordinator.json",
+      "category": "agent",
+      "tags": [
+        "研究",
+        "协调",
+        "多Agent"
+      ],
+      "author": "harvested:crewai",
+      "license": "MIT"
+    },
+    {
+      "name": "creative-writer",
+      "version": "0.1.0",
+      "description": "Creative Writer Agent",
+      "source_url": "community/agents/creative-writer.json",
+      "category": "agent",
+      "tags": [
+        "创意",
+        "写作",
+        "文案"
+      ],
+      "author": "harvested:crewai",
+      "license": "MIT"
+    },
+    {
+      "name": "qa-tester",
+      "version": "0.1.0",
+      "description": "QA Tester Agent",
+      "source_url": "community/agents/qa-tester.json",
+      "category": "agent",
+      "tags": [
+        "测试",
+        "QA",
+        "质量保证"
+      ],
+      "author": "harvested:crewai",
+      "license": "MIT"
+    },
+    {
+      "name": "customer-success-manager",
+      "version": "0.1.0",
+      "description": "Customer Success Manager Agent",
+      "source_url": "community/agents/customer-success-manager.json",
+      "category": "agent",
+      "tags": [
+        "客户成功",
+        "续约",
+        "客户管理"
+      ],
+      "author": "harvested:crewai",
+      "license": "MIT"
+    },
+    {
+      "name": "product-manager",
+      "version": "0.1.0",
+      "description": "Product Manager Agent",
+      "source_url": "community/agents/product-manager.json",
+      "category": "agent",
+      "tags": [
+        "产品",
+        "需求",
+        "路线图"
+      ],
+      "author": "harvested:crewai",
+      "license": "MIT"
+    },
+    {
+      "name": "flowchart-generator",
+      "version": "0.1.0",
+      "description": "自然语言生成流程图 — 将文本描述转换为 Mermaid 流程图",
+      "source_url": "community/workflows/flowchart-generator.json",
+      "category": "workflow",
+      "tags": [
+        "harvested",
+        "dify"
+      ],
+      "author": "harvested:dify-marketplace",
+      "license": "MIT"
+    },
+    {
+      "name": "translation-pipeline",
+      "version": "0.1.0",
+      "description": "多语言翻译流水线 — 检测语言 → 翻译 → 校对 → 输出",
+      "source_url": "community/workflows/translation-pipeline.json",
+      "category": "workflow",
+      "tags": [
+        "harvested",
+        "dify"
+      ],
+      "author": "harvested:dify-marketplace",
+      "license": "MIT"
+    },
+    {
+      "name": "content-moderation",
+      "version": "0.1.0",
+      "description": "内容审核流水线 — 文本检测 → 分类 → 风险评估 → 处置建议",
+      "source_url": "community/workflows/content-moderation.json",
+      "category": "workflow",
+      "tags": [
+        "harvested",
+        "dify"
+      ],
+      "author": "harvested:dify-marketplace",
+      "license": "MIT"
+    },
+    {
+      "name": "desktop-commander",
+      "version": "0.1.0",
+      "description": "Desktop Commander MCP — AI驱动的文件管理和终端命令执行",
+      "source_url": "community/mcp-servers/desktop-commander.json",
+      "category": "mcp-server",
+      "tags": [
+        "MCP",
+        "harvested"
+      ],
+      "author": "harvested:mcp-ecosystem",
+      "license": "MIT"
+    },
+    {
+      "name": "mcp-server-generator",
+      "version": "0.1.0",
+      "description": "MCP 服务器生成器 — 根据规格自动创建和配置 MCP 服务器",
+      "source_url": "community/mcp-servers/mcp-server-generator.json",
+      "category": "mcp-server",
+      "tags": [
+        "MCP",
+        "harvested"
+      ],
+      "author": "harvested:mcp-ecosystem",
+      "license": "MIT"
+    },
+    {
+      "name": "brave-search",
+      "version": "0.1.0",
+      "description": "Brave Search MCP — 隐私优先的网页搜索",
+      "source_url": "community/mcp-servers/brave-search.json",
+      "category": "mcp-server",
+      "tags": [
+        "MCP",
+        "harvested"
+      ],
+      "author": "harvested:mcp-ecosystem",
+      "license": "MIT"
+    },
+    {
+      "name": "github-mcp",
+      "version": "0.1.0",
+      "description": "GitHub MCP — 仓库管理、PR 审查和 Issue 跟踪",
+      "source_url": "community/mcp-servers/github-mcp.json",
+      "category": "mcp-server",
+      "tags": [
+        "MCP",
+        "harvested"
+      ],
+      "author": "harvested:mcp-ecosystem",
+      "license": "MIT"
+    },
+    {
+      "name": "slack-mcp",
+      "version": "0.1.0",
+      "description": "Slack MCP — 消息发送、频道管理和搜索",
+      "source_url": "community/mcp-servers/slack-mcp.json",
+      "category": "mcp-server",
+      "tags": [
+        "MCP",
+        "harvested"
+      ],
+      "author": "harvested:mcp-ecosystem",
+      "license": "MIT"
+    },
+    {
+      "name": "sql-expert",
+      "version": "0.1.0",
+      "description": "SQL 专家 — 复杂查询优化和数据库设计",
+      "source_url": "community/prompts/data-analysis/sql-expert.md",
+      "category": "prompt",
+      "tags": [
+        "SQL",
+        "数据库",
+        "优化"
+      ],
+      "author": "harvested:prompts.chat",
+      "license": "MIT"
+    },
+    {
+      "name": "devops-engineer",
+      "version": "0.1.0",
+      "description": "DevOps 工程师 — CI/CD、容器化和云原生",
+      "source_url": "community/prompts/developer/devops-engineer.md",
+      "category": "prompt",
+      "tags": [
+        "DevOps",
+        "CI/CD",
+        "Docker",
+        "Kubernetes"
+      ],
+      "author": "harvested:prompts.chat",
+      "license": "MIT"
+    },
+    {
+      "name": "ux-designer",
+      "version": "0.1.0",
+      "description": "UX 设计师 — 用户体验设计和交互方案",
+      "source_url": "community/prompts/document/ux-designer.md",
+      "category": "prompt",
+      "tags": [
+        "UX",
+        "设计",
+        "交互"
+      ],
+      "author": "harvested:prompts.chat",
+      "license": "MIT"
+    },
+    {
+      "name": "data-journalist",
+      "version": "0.1.0",
+      "description": "数据记者 — 将数据转化为引人入胜的故事",
+      "source_url": "community/prompts/general/data-journalist.md",
+      "category": "prompt",
+      "tags": [
+        "数据新闻",
+        "叙事",
+        "可视化"
+      ],
+      "author": "harvested:prompts.chat",
+      "license": "MIT"
+    },
+    {
+      "name": "technical-writer",
+      "version": "0.1.0",
+      "description": "技术文档工程师 — API文档、用户手册和技术规范",
+      "source_url": "community/prompts/document/technical-writer.md",
+      "category": "prompt",
+      "tags": [
+        "技术文档",
+        "API",
+        "手册"
+      ],
+      "author": "harvested:prompts.chat",
+      "license": "MIT"
+    }
+  ]
+}

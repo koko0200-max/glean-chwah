@@ -1,0 +1,24 @@
+{
+  "name": "http-fetch",
+  "description": "HTTP 请求 MCP 服务器 — 网页抓取和 API 调用",
+  "command": [
+    "python",
+    "-m",
+    "mcp_http"
+  ],
+  "transport": "stdio",
+  "tools": [
+    "get",
+    "post",
+    "put",
+    "delete",
+    "download"
+  ],
+  "config": {
+    "timeout": 30,
+    "max_redirects": 10
+  },
+  "install": "pip install mcp-http",
+  "license": "MIT",
+  "version": "0.1.0"
+}

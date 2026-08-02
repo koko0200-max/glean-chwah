@@ -1,0 +1,10 @@
+{
+  "name": "ops",
+  "version": "1.0.0",
+  "description": "DevOps & infrastructure: deployment, monitoring, CI/CD, and system administration",
+  "skills": [
+    "deployment_engine", "container_manager", "ci_cd_configurator",
+    "log_analyzer", "metrics_dashboarder", "incident_responder", "backup_manager"
+  ],
+  "icon": "⚙️"
+}

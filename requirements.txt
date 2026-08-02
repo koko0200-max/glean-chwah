@@ -1,0 +1,50 @@
+# 核心运行时依赖 — 与 pyproject.toml [project.dependencies] 保持同步
+# 可选依赖见 pyproject.toml [project.optional-dependencies]
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.4
+pydantic-settings==2.7.0
+sqlalchemy==2.0.36
+aiosqlite==0.20.0
+httpx==0.28.1
+pyyaml==6.0.2
+jinja2==3.1.4
+python-dotenv==1.0.1
+cryptography==44.0.0
+jieba==0.42.1
+python-jose[cryptography]==3.3.0
+python-multipart==0.0.20
+sse-starlette==2.2.1
+tenacity==9.0.0
+python-dateutil==2.9.0.post0
+structlog==24.4.0
+rich==13.9.4
+websockets==14.1
+
+# ── IMP 改进项：可选依赖 ─────────────────────────────────────────
+# [optional] Excel大文件流式读取 (IMP-01/IMP-04)
+openpyxl>=3.1.0
+
+# [optional] 媒体处理 (IMP-02)
+moviepy>=1.0.3
+
+# [optional] PPT图片提取与OCR (IMP-08)
+python-pptx>=0.6.23
+# pytesseract  # 需要系统安装 Tesseract-OCR，按需安装
+# Pillow>=10.0.0
+
+# [optional] 趋势预测与异常检测 (IMP-05/IMP-07)
+numpy>=1.24.0
+scipy>=1.10.0
+
+# [optional] CAD解析 (IMP-10)
+# libredwg  # 需要系统安装，通过命令行调用
+
+# [optional] 电子书解析 (IMP-12)
+# mobi  # pip install mobi
+
+# [optional] 知识图谱渲染 (IMP-11)
+# graphviz  # 通过包管理器安装: winget install graphviz
+
+# [optional] Parquet/Arrow 格式支持 (IMP-14)
+# pyarrow>=14.0.0  # pip install pyarrow, CSV→Parquet转换与高效列式读取

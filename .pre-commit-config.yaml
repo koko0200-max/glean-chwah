@@ -1,0 +1,50 @@
+# Pre-commit hooks — local gate that mirrors the CI Quality Gate.
+# Install: pip install pre-commit && pre-commit install
+# The ruff versions track pyproject.toml's pinned dev toolchain.
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.8.6
+    hooks:
+      - id: ruff
+        args: [--fix]
+      - id: ruff-format
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-added-large-files
+        args: ["--maxkb=2000"]
+
+  # ── Local smoke gates ────────────────────────────────────────────────
+  # Added after a P0 incident where a duplicate-parameter SyntaxError in
+  # core/agent.py reached master (the package was unimportable) while the
+  # commit message claimed "tests green".  These two hooks are cheap
+  # (<3s combined) and block exactly that failure class.
+  - repo: local
+    hooks:
+      - id: compile-smoke
+        name: Python compile smoke (SyntaxError gate)
+        entry: python -m compileall -q gleanchwah desktop
+        language: system
+        pass_filenames: false
+        always_run: true
+
+      - id: pytest-fast
+        name: Pytest fast subset (~2s smoke)
+        entry: >-
+          python -m pytest
+          gleanchwah/tests/test_agent_sim.py
+          gleanchwah/tests/test_sql_gen_safety.py
+          gleanchwah/tests/test_skill_market.py
+          gleanchwah/tests/test_mcp_manager.py
+          gleanchwah/tests/test_safety_gate.py
+          gleanchwah/tests/test_secrets.py
+          gleanchwah/tests/test_error_handler.py
+          gleanchwah/tests/test_llm_fallback.py
+          -p no:cacheprovider -q
+        language: system
+        pass_filenames: false
+        always_run: true

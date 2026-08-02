@@ -1,0 +1,14 @@
+{
+  "name": "report-generation-pipeline",
+  "description": "报告生成流水线：收集数据 → 分析 → 图表 → 撰写 → 导出",
+  "version": "0.1.0",
+  "trigger": {"type": "manual"},
+  "nodes": [
+    {"id": "collect", "type": "skill", "skill": "db_query", "params": {"sql": "{query}"}},
+    {"id": "analyze", "type": "agent", "agent": "data-scientist", "input_from": "collect", "prompt": "{analysis_prompt}"},
+    {"id": "chart", "type": "skill", "skill": "chart_gen", "input_from": "collect", "params": {"type": "{chart_type}"}},
+    {"id": "write", "type": "agent", "agent": "report-writer", "input_from": ["analyze", "chart"], "prompt": "根据分析结果生成{report_type}报告"},
+    {"id": "export", "type": "skill", "skill": "doc_processing", "input_from": "write", "params": {"format": "pdf"}}
+  ],
+  "edges": [["collect", "analyze"], ["collect", "chart"], ["analyze", "write"], ["chart", "write"], ["write", "export"]]
+}

@@ -1,0 +1,7 @@
+region,city,category,sales,qty
+North,Beijing,A,100,1
+North,Shanghai,B,200,2
+South,Guangzhou,A,150,3
+South,Shenzhen,B,300,4
+East,Chengdu,A,250,5
+East,Chengdu,B,50,6

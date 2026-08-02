@@ -1,0 +1,22 @@
+{
+  "name": "slack-mcp",
+  "description": "Slack MCP — 消息发送、频道管理和搜索",
+  "command": [
+    "python",
+    "-m",
+    "mcp_slack"
+  ],
+  "transport": "stdio",
+  "tools": [
+    "send_message",
+    "list_channels",
+    "search_messages",
+    "get_history"
+  ],
+  "config": {
+    "token_env": "SLACK_TOKEN"
+  },
+  "install": "pip install mcp-slack",
+  "license": "MIT",
+  "version": "0.1.0"
+}

@@ -1,0 +1,132 @@
+# 拾遗 (GleanChwah) v0.9.2 发布配置文件
+
+[project]
+name = "gleanchwah"
+version = "0.9.2"
+description = "拾遗 (GleanChwah) — 通用 AI Agent 框架，融合学习循环、插件系统、分析引擎"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "拾遗团队"}]
+requires-python = ">=3.12"
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Office/Business :: Enterprise",
+    "Framework :: FastAPI",
+]
+
+keywords = ["ai-agent", "supply-chain", "data-analysis", "llm", "agent-framework"]
+
+dependencies = [
+    "pydantic>=2.0",
+    "pydantic-settings>=2.0",
+    "httpx>=0.27",
+    "fastapi>=0.100",
+    "uvicorn>=0.20",
+    "sqlalchemy>=2.0",
+    "aiosqlite>=0.20",
+    "pyyaml>=6.0",
+    "jinja2>=3.1",
+    "python-dotenv>=1.0",
+    "cryptography>=41.0",
+    "jieba>=0.42",
+    "python-jose[cryptography]>=3.3",
+    "python-multipart>=0.0.18",
+    "sse-starlette>=2.0",
+    "tenacity>=8.0",
+    "python-dateutil>=2.9",
+    "structlog>=24.0",
+    "rich>=13.0",
+    "websockets>=12.0",
+]
+
+[project.urls]
+Homepage = "https://gitee.com/koko0200/glean-chwah"
+Documentation = "https://gitee.com/koko0200/glean-chwah#readme"
+Repository = "https://gitee.com/koko0200/glean-chwah.git"
+Issues = "https://gitee.com/koko0200/glean-chwah/issues"
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<9", "pytest-asyncio>=0.23,<1.0", "pytest-cov", "pytest-mock"]
+docs = ["mkdocs", "mkdocs-material", "markdown>=3.5"]
+heavy = ["statsmodels", "prophet", "chromadb", "torch"]
+security = ["prometheus-client", "opentelemetry-api", "seccomp"]
+doc = [
+    "openpyxl>=3.1",
+    "python-docx>=1.1",
+    "python-pptx>=0.6",
+    "pymupdf>=1.24",
+    "weasyprint>=60",
+    "html2text>=2024.2",
+]
+ml = [
+    "scikit-learn>=1.4",
+    "sentence-transformers>=2.5",
+    "easyocr>=1.7",
+    "whisper>=1.0",
+    "edge-tts>=6.1",
+]
+vector = [
+    "rank-bm25>=0.2",
+    "chromadb>=0.4",
+]
+rag = [
+    "chromadb>=1.5",
+    "sentence-transformers>=2.5",
+    "rank-bm25>=0.2",
+]
+automation = [
+    "selenium>=4.15",
+    "pywinauto>=0.6",
+    "Pillow>=10.0",
+]
+db = [
+    "asyncpg>=0.29",
+    "alembic>=1.13",
+]
+# High-throughput columnar analytics engine: DuckDB for in-engine aggregation
+# over 100M+ rows (Parquet/Arrow), with a pure-pandas fallback when absent.
+analytics = ["duckdb>=1.0", "pyarrow>=15.0"]
+all = ["gleanchwah[dev,docs,heavy,security,doc,ml,vector,automation,db,rag,chart,analytics]"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["gleanchwah*"]
+
+[project.scripts]
+gleanchwah = "gleanchwah.cli:main"
+
+# ── Quality baseline (run in CI: ruff + mypy + pytest) ──────────────────
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["gleanchwah", "desktop"]
+lint.select = ["E", "F", "I", "B", "UP", "C4", "SIM"]
+lint.ignore = ["E501", "B008", "C401", "SIM105"]
+
+[tool.ruff.lint.per-file-ignores]
+"desktop/ui/**" = ["E", "F", "I"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = false
+warn_unused_ignores = true
+warn_redundant_casts = true
+ignore_missing_imports = true
+disallow_untyped_defs = false
+exclude = ["desktop/ui", ".*/migrations/.*"]
+
+[tool.pytest.ini_options]
+testpaths = ["gleanchwah/tests"]
+addopts = "-q"
+asyncio_mode = "auto"
+
+# Exclude archived tests from collection
+norecursedirs = ["_archive"]

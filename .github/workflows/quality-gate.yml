@@ -1,0 +1,83 @@
+name: Quality Gate
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+          pip install ruff mypy
+
+      - name: Ruff lint (zero tolerance)
+        # Ruff MUST pass with ZERO errors. Any warning = CI failure.
+        # This is the "ruff clean" gate — no exceptions, no noqa abuse.
+        run: ruff check gleanchwah desktop
+
+      - name: Ruff format check
+        run: ruff format --check gleanchwah desktop
+
+      - name: Mypy type check
+        run: mypy gleanchwah
+
+      - name: Pytest (with coverage report)
+        run: pytest gleanchwah/tests/ -q --cov=gleanchwah --cov-report=term-missing
+
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: AGPL isolation guard (MinerU / magic_pdf)
+        run: |
+          # GleanChwah must NEVER import MinerU model code — parts of MinerU
+          # (e.g. DocLayout-YOLO weights, the magic_pdf SDK package) are
+          # AGPL-3.0 and would contaminate the whole project. Integration is
+          # ONLY via subprocess (CLI) or HTTP (REST sidecar). See
+          # gleanchwah/integrations/mineru_client.py and document/parser.py
+          # (which delegates to the isolated client instead of magic_pdf).
+          if grep -rnE "^\s*(import|from)\s+(mineru|magic_pdf)([[:space:]]|\.)" gleanchwah desktop --include=*.py; then
+            echo "::error::AGPL violation: MinerU/magic_pdf model code is imported directly. Use the isolated subprocess/HTTP client (gleanchwah.integrations.mineru_client) instead."
+            exit 1
+          fi
+          echo "AGPL isolation guard passed: no direct MinerU/magic_pdf import."
+
+      - name: Dependency vulnerability scan
+        run: |
+          pip install pip-audit
+          # Blocking gate: CI fails when known vulnerabilities are present
+          # (replaces the previous `|| true` no-op). Triage findings before
+          # relaxing with an explicit, reviewed --ignore-vuln exception.
+          pip-audit -r requirements.txt
+
+      - name: Generate SBOM (CycloneDX)
+        run: |
+          pip install cyclonedx-bom
+          cyclonedx-py environment -o sbom.json --schema-version 1.5
+
+      - name: Upload SBOM artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sbom-${{ github.sha }}
+          path: sbom.json
+          retention-days: 90

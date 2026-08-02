@@ -1,0 +1,11 @@
+{
+  "name": "gleanchwah-desktop",
+  "version": "0.9.2",
+  "description": "拾遗桌面端 — 通用 AI Agent 框架",
+  "author": "拾遗团队",
+  "main": "electron/main.js",
+  "dependencies": {
+    "electron-log": "^5.2.0",
+    "electron-updater": "^6.3.0"
+  }
+}

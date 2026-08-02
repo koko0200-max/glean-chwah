@@ -1,0 +1,22 @@
+name: Sync from Gitee
+
+on:
+  schedule:
+    - cron: '0 * * * *'
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Fetch and push from Gitee
+        run: |
+          git remote add gitee "https://${{ secrets.GITEE_USERNAME }}:${{ secrets.GITEE_TOKEN }}@gitee.com/koko0200/glean-chwah.git"
+          git fetch gitee --prune
+          git push origin "refs/remotes/gitee/*:refs/heads/*" --force
+          git push origin "refs/remotes/gitee/*:refs/tags/*" --force

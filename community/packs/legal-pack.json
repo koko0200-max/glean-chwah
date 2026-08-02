@@ -1,0 +1,24 @@
+{
+  "name": "legal-pack",
+  "description": "法务合规全套装 — 合同审查、合规检查、风险预警",
+  "version": "0.1.0",
+  "skills": [
+    "knowledge_base",
+    "doc_processing",
+    "regex_tool",
+    "file_operations"
+  ],
+  "agents": [
+    "legal-compliance-reviewer"
+  ],
+  "workflows": [],
+  "prompts": [
+    "contract-risk",
+    "compliance-check"
+  ],
+  "dependencies": {
+    "gleanchwah": ">=0.5.0"
+  },
+  "author": "gleanchwah-team",
+  "license": "MIT"
+}

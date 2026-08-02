@@ -1,0 +1,36 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://gitee.com/koko0200/glean-chwah/community/schemas/pack.json",
+  "title": "GleanChwah Community Pack",
+  "description": "Schema for community resource packs published in the GleanChwah hub.",
+  "type": "object",
+  "required": ["name", "description", "version", "skills"],
+  "additionalProperties": true,
+  "properties": {
+    "name": { "type": "string", "minLength": 1, "pattern": "^[a-z0-9-]+$" },
+    "description": { "type": "string", "minLength": 1 },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "skills": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "agents": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "workflows": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "prompts": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "dependencies": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    },
+    "author": { "type": "string", "minLength": 1 },
+    "license": { "type": "string", "minLength": 1 }
+  }
+}

@@ -1,0 +1,23 @@
+# 开发依赖
+-r requirements.txt
+
+# 测试
+pytest==8.3.4
+pytest-asyncio==0.25.2
+pytest-cov==6.0.0
+pytest-mock==3.14.0
+
+# 代码质量
+ruff==0.8.6
+mypy==1.14.1
+bandit==1.8.0
+safety==3.2.14
+
+# 类型存根
+types-requests==2.32.0.20241016
+types-python-dateutil==2.9.0.20241206
+types-pyyaml==6.0.12.20241230
+types-Markdown==3.8.0.20241204
+
+# SBOM
+cyclonedx-bom==5.1.1

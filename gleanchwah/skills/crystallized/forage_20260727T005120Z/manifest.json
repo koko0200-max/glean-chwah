@@ -1,0 +1,46 @@
+{
+  "spec": "https://mp.weixin.qq.com/s/mCvQAOoWwtMNVhfxlHxsAQ https://mp.weixin.qq.com/s/KcoYDRxxo3kN_Ji_rIVHfQ",
+  "ts": "20260727T005120Z",
+  "provider": "web",
+  "count": 2,
+  "notes": [
+    {
+      "name": "forage-wechat-openai-symphony-24-000-star-ai",
+      "source": "wechat",
+      "kind": "article",
+      "title": "OpenAI 开源 Symphony：24,000+ Star，让 AI 自己接活、自己干、自己交差",
+      "url": "https://mp.weixin.qq.com/s/mCvQAOoWwtMNVhfxlHxsAQ",
+      "language": "zh",
+      "patterns": [
+        "retry",
+        "lock",
+        "skill",
+        "rag",
+        "复用"
+      ],
+      "note": "D:\\workbuddy工作空间存储路径\\2026-07-25-15-51-15\\glean-chwah\\gleanchwah\\skills\\crystallized\\forage_20260727T005120Z\\forage-wechat-openai-symphony-24-000-star-ai.md"
+    },
+    {
+      "name": "forage-wechat-openspace-agent-skills-mcp-lineage",
+      "source": "wechat",
+      "kind": "article",
+      "title": "OpenSpace 凭什么让 Agent 自己卷自己？Skills + MCP + Lineage 拆解，自进化体实战指南",
+      "url": "https://mp.weixin.qq.com/s/KcoYDRxxo3kN_Ji_rIVHfQ",
+      "language": "zh",
+      "patterns": [
+        "lineage",
+        "skill",
+        "rag",
+        "自进化",
+        "蒸馏",
+        "技能",
+        "记忆",
+        "检索",
+        "血缘",
+        "复用",
+        "lineage"
+      ],
+      "note": "D:\\workbuddy工作空间存储路径\\2026-07-25-15-51-15\\glean-chwah\\gleanchwah\\skills\\crystallized\\forage_20260727T005120Z\\forage-wechat-openspace-agent-skills-mcp-lineage.md"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "current_step": "test_connection",
+  "selected_provider": "deepseek",
+  "api_key_verified": false,
+  "selected_kit": null,
+  "history": [
+    "choose_provider:deepseek",
+    "enter_api_key:DEEPSEEK_API_KEY=***",
+    "test_connection:FAIL:network unreachable"
+  ]
+}

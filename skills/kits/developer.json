@@ -1,0 +1,10 @@
+{
+  "name": "developer",
+  "version": "1.0.0",
+  "description": "Full-stack software development: code generation, review, debugging, and project scaffolding",
+  "skills": [
+    "code_generator", "code_reviewer", "debug_assistant", "git_workflow",
+    "dependency_manager", "api_tester", "docstring_writer"
+  ],
+  "icon": "💻"
+}

@@ -1,0 +1,22 @@
+name: community-check
+
+on:
+  pull_request:
+    paths:
+      - 'community/**'
+      - '.github/workflows/community-check.yml'
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      # Validate the GleanChwah Hub registry (schema + SemVer + referenced SKILL.md
+      # frontmatter). Mirrors the "automatic checks" stage of top community registries
+      # (Dify 12-checks / ECS Editor / k6). Non-zero exit fails the PR.
+      - name: Validate registry
+        run: python -m gleanchwah.community.validate --registry community/registry.json

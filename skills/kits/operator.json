@@ -1,0 +1,10 @@
+{
+  "name": "operator",
+  "version": "1.0.0",
+  "description": "Daily operations: automation, notification, scheduling, and routine task management",
+  "skills": [
+    "task_scheduler", "notification_dispatcher", "health_checker",
+    "data_sync_engine", "report_distributor", "log_rotator", "config_validator"
+  ],
+  "icon": "🤖"
+}

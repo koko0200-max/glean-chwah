@@ -1,0 +1,29 @@
+{
+  "name": "test-workflow",
+  "description": "Test workflow",
+  "version": "0.1.0",
+  "trigger": {
+    "type": "manual"
+  },
+  "nodes": [
+    {
+      "id": "start",
+      "type": "skill",
+      "skill": "echo",
+      "params": {}
+    },
+    {
+      "id": "end",
+      "type": "agent",
+      "agent": "default",
+      "input_from": "start",
+      "prompt": "Process"
+    }
+  ],
+  "edges": [
+    [
+      "start",
+      "end"
+    ]
+  ]
+}

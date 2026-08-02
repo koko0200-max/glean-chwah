@@ -1,0 +1,9 @@
+
+name: cyc
+nodes:
+  - name: a
+    type: log
+    depends_on: [b]
+  - name: b
+    type: log
+    depends_on: [a]

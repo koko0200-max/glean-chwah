@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://gitee.com/koko0200/glean-chwah/community/schemas/agent.json",
+  "title": "GleanChwah Community Agent",
+  "description": "Schema for agent templates published in the GleanChwah community hub.",
+  "type": "object",
+  "required": ["name", "description", "role", "goal", "backstory", "skills", "system_prompt", "version"],
+  "additionalProperties": true,
+  "properties": {
+    "name": { "type": "string", "minLength": 1, "pattern": "^[a-z0-9-]+$" },
+    "description": { "type": "string", "minLength": 1 },
+    "role": { "type": "string", "minLength": 1 },
+    "goal": { "type": "string", "minLength": 1 },
+    "backstory": { "type": "string", "minLength": 1 },
+    "skills": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1
+    },
+    "system_prompt": { "type": "string", "minLength": 1 },
+    "temperature": { "type": "number", "minimum": 0, "maximum": 2 },
+    "max_tool_rounds": { "type": "integer", "minimum": 1 },
+    "use_native_fc": { "type": "boolean" },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "author": { "type": "string", "minLength": 1 },
+    "license": { "type": "string", "minLength": 1 }
+  }
+}

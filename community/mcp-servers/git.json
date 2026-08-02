@@ -1,0 +1,24 @@
+{
+  "name": "git",
+  "description": "Git MCP 服务器 — 版本控制操作",
+  "command": [
+    "python",
+    "-m",
+    "mcp_git"
+  ],
+  "transport": "stdio",
+  "tools": [
+    "status",
+    "diff",
+    "log",
+    "commit",
+    "branch",
+    "merge"
+  ],
+  "config": {
+    "repo_path": "."
+  },
+  "install": "pip install mcp-git",
+  "license": "MIT",
+  "version": "0.1.0"
+}

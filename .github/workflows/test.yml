@@ -1,0 +1,47 @@
+name: Test
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dependencies
+        run: |
+          pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Run tests
+        run: |
+          pytest gleanchwah/tests/ -v --tb=short -q
+
+      - name: Import smoke test
+        run: |
+          python -c "
+          from gleanchwah.config import load_config
+          from gleanchwah.core.agent import UnifiedAgent
+          from gleanchwah.core.orchestrator import OrchestratorAgent
+          from gleanchwah.engine.olap import DataCube
+          from gleanchwah.engine.anomaly import AnomalyDetector
+          from gleanchwah.engine.forecasting import TrendForecaster
+          from gleanchwah.security.jwt import JWTManager
+          from gleanchwah.security.prompt_guard import PromptGuard
+          from gleanchwah.learning.nudge_bridge import NudgeBridge
+          from gleanchwah.observability.logging import setup_logging
+          print('All core imports OK')
+          "

@@ -1,0 +1,5322 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "GleanChwah Desktop API",
+    "description": "拾遗（GleanChwah）统一 API 入口。\n\n项目：Glean = 拾取，Chwah = 青花；拾取那不可多得的美好。\n\n本入口聚合健康检查、监控指标以及社区扩展（Hub / Registry / Multimodal / Workflow / Observability / Dashboard）等公共路由。",
+    "version": "0.9.2"
+  },
+  "paths": {
+    "/metrics": {
+      "get": {
+        "summary": "Metrics Endpoint",
+        "operationId": "metrics_endpoint_metrics_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/health": {
+      "get": {
+        "tags": [
+          "Health"
+        ],
+        "summary": "Health",
+        "description": "Liveness probe — always returns 200 if the process is alive.",
+        "operationId": "health_api_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ready": {
+      "get": {
+        "tags": [
+          "Health"
+        ],
+        "summary": "Readiness",
+        "description": "Readiness probe — checks all critical dependencies.",
+        "operationId": "readiness_api_ready_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReadinessResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/health/full": {
+      "get": {
+        "tags": [
+          "Health"
+        ],
+        "summary": "Full Health",
+        "description": "Detailed health information for dashboards.",
+        "operationId": "full_health_api_health_full_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "title": "Response Full Health Api Health Full Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/registry/skills": {
+      "get": {
+        "tags": [
+          "registry"
+        ],
+        "summary": "Registry List Skills",
+        "operationId": "registry_list_skills_api_registry_skills_get",
+        "parameters": [
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Category"
+            }
+          },
+          {
+            "name": "keyword",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Keyword"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/registry/skills/{name}": {
+      "get": {
+        "tags": [
+          "registry"
+        ],
+        "summary": "Registry Get Skill",
+        "operationId": "registry_get_skill_api_registry_skills__name__get",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Name"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/registry/submit": {
+      "post": {
+        "tags": [
+          "registry"
+        ],
+        "summary": "Registry Submit",
+        "operationId": "registry_submit_api_registry_submit_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "title": "Entry"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/registry/validate": {
+      "post": {
+        "tags": [
+          "registry"
+        ],
+        "summary": "Registry Validate",
+        "operationId": "registry_validate_api_registry_validate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "title": "Entry"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/registry/validate-file": {
+      "get": {
+        "tags": [
+          "registry"
+        ],
+        "summary": "Registry Validate File",
+        "operationId": "registry_validate_file_api_registry_validate_file_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/hub/stats": {
+      "get": {
+        "tags": [
+          "hub"
+        ],
+        "summary": "Hub Stats",
+        "operationId": "hub_stats_api_hub_stats_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/hub/prompts": {
+      "get": {
+        "tags": [
+          "hub"
+        ],
+        "summary": "Hub Prompts",
+        "operationId": "hub_prompts_api_hub_prompts_get",
+        "parameters": [
+          {
+            "name": "keyword",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Keyword"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/hub/agents": {
+      "get": {
+        "tags": [
+          "hub"
+        ],
+        "summary": "Hub Agents",
+        "operationId": "hub_agents_api_hub_agents_get",
+        "parameters": [
+          {
+            "name": "keyword",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Keyword"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/hub/workflows": {
+      "get": {
+        "tags": [
+          "hub"
+        ],
+        "summary": "Hub Workflows",
+        "operationId": "hub_workflows_api_hub_workflows_get",
+        "parameters": [
+          {
+            "name": "keyword",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Keyword"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/hub/mcp-servers": {
+      "get": {
+        "tags": [
+          "hub"
+        ],
+        "summary": "Hub Mcp Servers",
+        "operationId": "hub_mcp_servers_api_hub_mcp_servers_get",
+        "parameters": [
+          {
+            "name": "keyword",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Keyword"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/hub/search": {
+      "get": {
+        "tags": [
+          "hub"
+        ],
+        "summary": "Hub Search",
+        "operationId": "hub_search_api_hub_search_get",
+        "parameters": [
+          {
+            "name": "keyword",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Keyword"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/hub/list": {
+      "get": {
+        "tags": [
+          "hub"
+        ],
+        "summary": "Hub List Resources",
+        "description": "List all Hub resources, optionally filtered by type.",
+        "operationId": "hub_list_resources_api_hub_list_get",
+        "parameters": [
+          {
+            "name": "resource_type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "all",
+              "title": "Resource Type"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/hub/info/{name}": {
+      "get": {
+        "tags": [
+          "hub"
+        ],
+        "summary": "Hub Resource Info",
+        "description": "Get detailed information about a specific Hub resource.",
+        "operationId": "hub_resource_info_api_hub_info__name__get",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Name"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/hub/registry": {
+      "get": {
+        "tags": [
+          "hub"
+        ],
+        "summary": "Hub Browse Registry",
+        "description": "Return the full community registry.",
+        "operationId": "hub_browse_registry_api_hub_registry_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/multimodal/process": {
+      "post": {
+        "tags": [
+          "multimodal"
+        ],
+        "summary": "Multimodal Process",
+        "operationId": "multimodal_process_api_multimodal_process_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "title": "Payload"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/workflows": {
+      "get": {
+        "tags": [
+          "workflow"
+        ],
+        "summary": "Workflows List",
+        "operationId": "workflows_list_api_workflows_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/workflows/run": {
+      "post": {
+        "tags": [
+          "workflow"
+        ],
+        "summary": "Workflows Run",
+        "operationId": "workflows_run_api_workflows_run_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "title": "Payload"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/observability/status": {
+      "get": {
+        "tags": [
+          "observability"
+        ],
+        "summary": "Observability Status",
+        "operationId": "observability_status_api_observability_status_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/observability/degradation": {
+      "get": {
+        "tags": [
+          "observability"
+        ],
+        "summary": "Observability Degradation",
+        "operationId": "observability_degradation_api_observability_degradation_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/dashboard/metrics": {
+      "get": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Dashboard Metrics",
+        "description": "Aggregate real system metrics for the frontend Dashboard.",
+        "operationId": "dashboard_metrics_api_dashboard_metrics_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/hub": {
+      "get": {
+        "summary": "Hub Web Ui",
+        "description": "Serve the Hub community ecosystem web UI.",
+        "operationId": "hub_web_ui_hub_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/sso/providers": {
+      "get": {
+        "tags": [
+          "SSO"
+        ],
+        "summary": "List Providers",
+        "description": "List all registered SSO providers.",
+        "operationId": "list_providers_api_sso_providers_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SSOProvidersResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/sso/authorize/{provider}": {
+      "get": {
+        "tags": [
+          "SSO"
+        ],
+        "summary": "Authorize",
+        "description": "Redirect user to the IdP authorization page.",
+        "operationId": "authorize_api_sso_authorize__provider__get",
+        "parameters": [
+          {
+            "name": "provider",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Provider"
+            }
+          },
+          {
+            "name": "redirect",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "Post-login redirect URL",
+              "default": "",
+              "title": "Redirect"
+            },
+            "description": "Post-login redirect URL"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/sso/callback/{provider}": {
+      "get": {
+        "tags": [
+          "SSO"
+        ],
+        "summary": "Callback",
+        "description": "Handle OAuth callback — exchange code for user info, issue JWT.",
+        "operationId": "callback_api_sso_callback__provider__get",
+        "parameters": [
+          {
+            "name": "provider",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Provider"
+            }
+          },
+          {
+            "name": "code",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Authorization code from IdP",
+              "title": "Code"
+            },
+            "description": "Authorization code from IdP"
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "OAuth state parameter",
+              "default": "",
+              "title": "State"
+            },
+            "description": "OAuth state parameter"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "title": "Response Callback Api Sso Callback  Provider  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/sso/register": {
+      "post": {
+        "tags": [
+          "SSO"
+        ],
+        "summary": "Register Provider",
+        "description": "Register a new SSO provider (admin only).",
+        "operationId": "register_provider_api_sso_register_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProviderRegisterRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "title": "Response Register Provider Api Sso Register Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/sso/providers/{provider}": {
+      "delete": {
+        "tags": [
+          "SSO"
+        ],
+        "summary": "Unregister Provider",
+        "description": "Remove a registered SSO provider (admin only).",
+        "operationId": "unregister_provider_api_sso_providers__provider__delete",
+        "parameters": [
+          {
+            "name": "provider",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Provider"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/billing/health": {
+      "get": {
+        "tags": [
+          "Billing"
+        ],
+        "summary": "Health",
+        "description": "Billing service health check.",
+        "operationId": "health_api_billing_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "title": "Response Health Api Billing Health Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/billing/quota": {
+      "get": {
+        "tags": [
+          "Billing"
+        ],
+        "summary": "Get Quota",
+        "description": "Get current quota status for an org.",
+        "operationId": "get_quota_api_billing_quota_get",
+        "parameters": [
+          {
+            "name": "org_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "title": "Org Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuotaResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Billing"
+        ],
+        "summary": "Set Quota",
+        "description": "Set monthly quota for an org (admin only).",
+        "operationId": "set_quota_api_billing_quota_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QuotaSetRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "title": "Response Set Quota Api Billing Quota Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/billing/usage/monthly": {
+      "get": {
+        "tags": [
+          "Billing"
+        ],
+        "summary": "Monthly Usage",
+        "description": "Daily token usage for a specific month.",
+        "operationId": "monthly_usage_api_billing_usage_monthly_get",
+        "parameters": [
+          {
+            "name": "org_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "title": "Org Id"
+            }
+          },
+          {
+            "name": "year",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 2100,
+              "minimum": 2020,
+              "default": 0,
+              "title": "Year"
+            }
+          },
+          {
+            "name": "month",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 12,
+              "minimum": 1,
+              "default": 0,
+              "title": "Month"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  },
+                  "title": "Response Monthly Usage Api Billing Usage Monthly Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/billing/usage/top-users": {
+      "get": {
+        "tags": [
+          "Billing"
+        ],
+        "summary": "Top Users",
+        "description": "Top token consumers in the org.",
+        "operationId": "top_users_api_billing_usage_top_users_get",
+        "parameters": [
+          {
+            "name": "org_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "title": "Org Id"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 10,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  },
+                  "title": "Response Top Users Api Billing Usage Top Users Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/billing/summary": {
+      "get": {
+        "tags": [
+          "Billing"
+        ],
+        "summary": "Org Summary",
+        "description": "Lifetime usage summary for an org.",
+        "operationId": "org_summary_api_billing_summary_get",
+        "parameters": [
+          {
+            "name": "org_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "title": "Org Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrgSummaryResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Login",
+        "description": "Authenticate with username/password and obtain JWT access + refresh tokens.",
+        "operationId": "login_api_auth_login_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/auth/refresh": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Refresh access token",
+        "description": "Exchange a valid refresh token for new access + refresh tokens.",
+        "operationId": "refresh_token_api_auth_refresh_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefreshRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/auth/logout": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Logout",
+        "description": "Revoke all refresh tokens for the authenticated user.",
+        "operationId": "logout_api_auth_logout_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/admin/audit": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Query audit log",
+        "description": "View audit log entries (admin only). Supports pagination by limit and time filtering via 'since'.",
+        "operationId": "get_audit_log_api_admin_audit_get",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1000,
+              "minimum": 1,
+              "description": "返回的最大条数（1-1000）",
+              "default": 100,
+              "title": "Limit"
+            },
+            "description": "返回的最大条数（1-1000）"
+          },
+          {
+            "name": "since",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "description": "ISO datetime string (e.g. 2026-07-01T00:00:00)",
+              "default": "",
+              "title": "Since"
+            },
+            "description": "ISO datetime string (e.g. 2026-07-01T00:00:00)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/chat/stream": {
+      "post": {
+        "tags": [
+          "chat"
+        ],
+        "summary": "Stream chat response (SSE)",
+        "description": "Stream chat response via Server-Sent Events. Returns text/event-stream with data: <chunk> for each token and data: [DONE] on completion.",
+        "operationId": "chat_stream_api_chat_stream_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/chat": {
+      "post": {
+        "tags": [
+          "chat"
+        ],
+        "summary": "Synchronous chat",
+        "description": "Send a chat message and receive the full response (non-streaming). Use /api/chat/stream for token-by-token streaming.",
+        "operationId": "chat_api_chat_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChatResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/agents": {
+      "get": {
+        "tags": [
+          "agents"
+        ],
+        "summary": "List all Agents",
+        "description": "Return a summary of all registered Agents (id, name, model, skill count).",
+        "operationId": "list_agents_api_agents_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "agents"
+        ],
+        "summary": "Create a new Agent",
+        "description": "Create a new Agent with the given configuration (model, skills, system prompt, etc.).",
+        "operationId": "create_agent_api_agents_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AgentConfigSchema"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/agents/{agent_id}": {
+      "delete": {
+        "tags": [
+          "agents"
+        ],
+        "summary": "Delete an Agent",
+        "description": "Remove an Agent and clean up any associated conversation state.",
+        "operationId": "delete_agent_api_agents__agent_id__delete",
+        "parameters": [
+          {
+            "name": "agent_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Agent Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/agents/{agent_id}/switch": {
+      "post": {
+        "tags": [
+          "agents"
+        ],
+        "summary": "Switch active Agent",
+        "description": "Set the specified Agent as the current active Agent for subsequent /api/chat calls.",
+        "operationId": "switch_agent_api_agents__agent_id__switch_post",
+        "parameters": [
+          {
+            "name": "agent_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Agent Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/skills": {
+      "get": {
+        "tags": [
+          "skills"
+        ],
+        "summary": "List all skills",
+        "description": "Return all available skills, optionally filtered by category.",
+        "operationId": "list_skills_api_skills_get",
+        "parameters": [
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Category"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/kits": {
+      "get": {
+        "tags": [
+          "kits"
+        ],
+        "summary": "List expert kits",
+        "description": "Return all available expert kits (curated collections of skills for specific scenarios).",
+        "operationId": "list_kits_api_kits_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/kits/{kit_name}/apply": {
+      "post": {
+        "tags": [
+          "kits"
+        ],
+        "summary": "Apply expert kit",
+        "description": "Activate all skills bundled in the specified expert kit. Returns 404 if the kit is not found.",
+        "operationId": "apply_kit_api_kits__kit_name__apply_post",
+        "parameters": [
+          {
+            "name": "kit_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Kit Name"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/plugins": {
+      "get": {
+        "tags": [
+          "plugins"
+        ],
+        "summary": "List installed plugins",
+        "description": "Discover and return all currently installed plugins with their state (loaded/active) and skills.",
+        "operationId": "list_plugins_api_plugins_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/plugins/{plugin_name}/load": {
+      "post": {
+        "tags": [
+          "plugins"
+        ],
+        "summary": "Load plugin",
+        "description": "Load a plugin by name (read manifest, register skills). Returns 400 if load fails.",
+        "operationId": "load_plugin_api_plugins__plugin_name__load_post",
+        "parameters": [
+          {
+            "name": "plugin_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Plugin Name"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/plugins/{plugin_name}/activate": {
+      "post": {
+        "tags": [
+          "plugins"
+        ],
+        "summary": "Activate plugin",
+        "description": "Activate a previously loaded plugin and register its skills into the skill system.",
+        "operationId": "activate_plugin_api_plugins__plugin_name__activate_post",
+        "parameters": [
+          {
+            "name": "plugin_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Plugin Name"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/plugins/{plugin_name}/deactivate": {
+      "post": {
+        "tags": [
+          "plugins"
+        ],
+        "summary": "Deactivate plugin",
+        "description": "Deactivate a plugin without uninstalling it. Returns 'ok' if deactivated, 'skipped' if not active.",
+        "operationId": "deactivate_plugin_api_plugins__plugin_name__deactivate_post",
+        "parameters": [
+          {
+            "name": "plugin_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Plugin Name"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/plugins/available": {
+      "get": {
+        "tags": [
+          "plugins"
+        ],
+        "summary": "Search available plugins",
+        "description": "Search the plugin registry for available plugins matching the query string (fuzzy name/description match).",
+        "operationId": "available_plugins_api_plugins_available_get",
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Query"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/plugins/install": {
+      "post": {
+        "tags": [
+          "plugins"
+        ],
+        "summary": "Install plugin from source",
+        "description": "Install a plugin from a source URI. Currently supports `pip:package-name` format. Auto-loads and activates on success.",
+        "operationId": "install_plugin_api_plugins_install_post",
+        "parameters": [
+          {
+            "name": "source",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Source"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/plugins/{plugin_name}": {
+      "delete": {
+        "tags": [
+          "plugins"
+        ],
+        "summary": "Uninstall plugin",
+        "description": "Uninstall a plugin and remove its skills. Returns 404 if the plugin is not installed.",
+        "operationId": "uninstall_plugin_api_plugins__plugin_name__delete",
+        "parameters": [
+          {
+            "name": "plugin_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Plugin Name"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/memory/search": {
+      "get": {
+        "tags": [
+          "memory"
+        ],
+        "summary": "Semantic memory search",
+        "description": "Search the long-term memory store for chunks similar to the query. Returns top-k results ranked by similarity.",
+        "operationId": "search_memory_api_memory_search_get",
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Query"
+            }
+          },
+          {
+            "name": "top_k",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 5,
+              "title": "Top K"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/memory/stats": {
+      "get": {
+        "tags": [
+          "memory"
+        ],
+        "summary": "Memory statistics",
+        "description": "Return memory statistics: total chunks and counts per layer (L1/L2/L3).",
+        "operationId": "memory_stats_api_memory_stats_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/learning/traces": {
+      "get": {
+        "tags": [
+          "learning"
+        ],
+        "summary": "List recent learning traces",
+        "description": "Return recent learning-loop traces (queries, success status, token usage, end time).",
+        "operationId": "list_traces_api_learning_traces_get",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 20,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/learning/pending": {
+      "get": {
+        "tags": [
+          "learning"
+        ],
+        "summary": "List pending auto-generated skills",
+        "description": "Return skills auto-discovered by the learning loop that are awaiting user approval.",
+        "operationId": "pending_skills_api_learning_pending_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/learning/accept/{skill_name}": {
+      "post": {
+        "tags": [
+          "learning"
+        ],
+        "summary": "Accept pending skill",
+        "description": "Approve a pending skill and register it in the skill system.",
+        "operationId": "accept_skill_api_learning_accept__skill_name__post",
+        "parameters": [
+          {
+            "name": "skill_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Skill Name"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/learning/reject/{skill_name}": {
+      "post": {
+        "tags": [
+          "learning"
+        ],
+        "summary": "Reject pending skill",
+        "description": "Reject a pending skill and discard it.",
+        "operationId": "reject_skill_api_learning_reject__skill_name__post",
+        "parameters": [
+          {
+            "name": "skill_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Skill Name"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/agents/activity": {
+      "get": {
+        "tags": [
+          "agents"
+        ],
+        "summary": "Agent activity feed",
+        "description": "Return recent agent activities combining traces and current agent status (for the UI activity panel).",
+        "operationId": "agent_activity_api_agents_activity_get",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 20,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/config": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Get current configuration",
+        "description": "Return the current effective configuration (LLM, memory, desktop, learning).",
+        "operationId": "get_config_api_config_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      },
+      "put": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Update configuration",
+        "description": "Update and persist configuration to ~/.gleanchwah/config.json. Supports partial updates per section (llm/memory/desktop/learning).",
+        "operationId": "update_config_api_config_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConfigUpdateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/orchestrate": {
+      "post": {
+        "tags": [
+          "agents"
+        ],
+        "summary": "Orchestrate multi-agent task",
+        "description": "Execute a complex query through the multi-agent orchestrator (task decomposition, handoffs, and aggregation).",
+        "operationId": "orchestrate_api_orchestrate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrchestrateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrchestrateResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/orchestrate/route": {
+      "get": {
+        "tags": [
+          "agents"
+        ],
+        "summary": "Preview routing decision",
+        "description": "Dry-run: ask the orchestrator which agent would handle this query (without executing).",
+        "operationId": "route_query_api_orchestrate_route_get",
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "Query string to route",
+              "title": "Query"
+            },
+            "description": "Query string to route"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/engine/olap": {
+      "post": {
+        "tags": [
+          "olap"
+        ],
+        "summary": "OLAP analysis (drill/pivot/slice/rank/compare)",
+        "description": "Multi-dimensional OLAP analysis on user-provided tabular data. Supports drill/pivot/slice/rank/compare operations.",
+        "operationId": "olap_analyze_api_engine_olap_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OLAPRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/engine/sql": {
+      "post": {
+        "tags": [
+          "olap"
+        ],
+        "summary": "Generate SQL from natural language",
+        "description": "Generate a SQL query from a natural-language question (text-to-SQL). Returns the SQL string, confidence, and validation status.",
+        "operationId": "generate_sql_api_engine_sql_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SQLRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/engine/forecast": {
+      "post": {
+        "tags": [
+          "olap"
+        ],
+        "summary": "Time-series forecast",
+        "description": "Run trend forecasting on time-series data. If `data` is omitted, demo synthetic data is used.",
+        "operationId": "forecast_api_engine_forecast_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ForecastRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/engine/anomaly": {
+      "post": {
+        "tags": [
+          "olap"
+        ],
+        "summary": "Anomaly detection",
+        "description": "Detect anomalies in user-provided data using statistical methods (zscore/IQR) and rule-based checks. If `data` is omitted, demo synthetic data is used.",
+        "operationId": "detect_anomalies_api_engine_anomaly_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnomalyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/engine/quality": {
+      "get": {
+        "tags": [
+          "olap"
+        ],
+        "summary": "Data quality check (demo)",
+        "description": "Run data quality checks on a demo dataset and return score + issues. Intended as a quick health demo for the OLAP engine.",
+        "operationId": "check_data_quality_api_engine_quality_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/install-deps": {
+      "post": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Install optional dependencies",
+        "description": "Install optional heavy dependencies for a given group (analysis/document/voice/...). Runs pip install in a worker thread.",
+        "operationId": "install_deps_api_install_deps_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InstallDepsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/install-deps/status": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Dependency status",
+        "description": "Return install status for all optional dependency groups (label + missing packages).",
+        "operationId": "deps_status_api_install_deps_status_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/document/parse": {
+      "post": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Parse document file",
+        "description": "Parse a document file (PDF/Word/Excel/Image) using the MinerU pipeline. Returns text + structure metadata.",
+        "operationId": "parse_document_api_document_parse_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UploadPath"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DocumentResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/document/extract": {
+      "post": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Extract structured fields from document",
+        "description": "Parse a document and run post-processing to extract structured fields, summary, and tags.",
+        "operationId": "extract_fields_api_document_extract_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UploadPath"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/rag/kbs": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "List knowledge bases",
+        "description": "Return all knowledge bases with their chunk counts and creation time.",
+        "operationId": "list_kbs_api_rag_kbs_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Create knowledge base",
+        "description": "Create a new (empty) knowledge base.",
+        "operationId": "create_kb_api_rag_kbs_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KBCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/rag/kbs/{name}": {
+      "delete": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Delete knowledge base",
+        "description": "Delete a knowledge base and all its chunks. Returns 404 if not found.",
+        "operationId": "delete_kb_api_rag_kbs__name__delete",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Name"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/rag/add": {
+      "post": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Add text to knowledge base",
+        "description": "Chunk, embed, and store a text passage into the specified knowledge base.",
+        "operationId": "add_text_api_rag_add_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KBAddTextRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/rag/search": {
+      "post": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Search knowledge base",
+        "description": "Semantic search over the specified knowledge base. Returns top-k chunks ranked by relevance.",
+        "operationId": "search_kb_api_rag_search_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KBSearchRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/codegraph/projects": {
+      "get": {
+        "tags": [
+          "codegraph"
+        ],
+        "summary": "List indexed projects",
+        "operationId": "codegraph_list_projects_api_codegraph_projects_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "title": "Response Codegraph List Projects Api Codegraph Projects Get"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/codegraph/{project_id}/index": {
+      "post": {
+        "tags": [
+          "codegraph"
+        ],
+        "summary": "Index a project directory",
+        "operationId": "codegraph_index_api_codegraph__project_id__index_post",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CodeGraphIndexRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "title": "Response Codegraph Index Api Codegraph  Project Id  Index Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/codegraph/{project_id}/search": {
+      "post": {
+        "tags": [
+          "codegraph"
+        ],
+        "summary": "Search symbols",
+        "operationId": "codegraph_search_api_codegraph__project_id__search_post",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CodeGraphSearchRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "title": "Response Codegraph Search Api Codegraph  Project Id  Search Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/codegraph/{project_id}/context": {
+      "post": {
+        "tags": [
+          "codegraph"
+        ],
+        "summary": "Symbol 360° context",
+        "operationId": "codegraph_context_api_codegraph__project_id__context_post",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CodeGraphSearchRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "title": "Response Codegraph Context Api Codegraph  Project Id  Context Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/codegraph/{project_id}/impact": {
+      "post": {
+        "tags": [
+          "codegraph"
+        ],
+        "summary": "Impact analysis",
+        "operationId": "codegraph_impact_api_codegraph__project_id__impact_post",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CodeGraphTraverseRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "title": "Response Codegraph Impact Api Codegraph  Project Id  Impact Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/codegraph/{project_id}/process": {
+      "post": {
+        "tags": [
+          "codegraph"
+        ],
+        "summary": "Execution flow discovery",
+        "operationId": "codegraph_process_api_codegraph__project_id__process_post",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CodeGraphTraverseRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "title": "Response Codegraph Process Api Codegraph  Project Id  Process Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/codegraph/{project_id}/summary": {
+      "get": {
+        "tags": [
+          "codegraph"
+        ],
+        "summary": "Execution flow summary",
+        "operationId": "codegraph_summary_api_codegraph__project_id__summary_get",
+        "parameters": [
+          {
+            "name": "project_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Project Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "title": "Response Codegraph Summary Api Codegraph  Project Id  Summary Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/gwt/think": {
+      "post": {
+        "tags": [
+          "gwt"
+        ],
+        "summary": "Run GWT cognitive loop",
+        "description": "Run the Global Workspace Theory loop on a user query.",
+        "operationId": "gwt_think_api_gwt_think_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GWTThinkRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GWTResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/gwt/cycle": {
+      "post": {
+        "tags": [
+          "gwt"
+        ],
+        "summary": "Run a single GWT cycle",
+        "description": "Run a single explicit cognitive cycle with provided workspace contents.",
+        "operationId": "gwt_cycle_api_gwt_cycle_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GWTCycleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GWTResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/gwt/state": {
+      "get": {
+        "tags": [
+          "gwt"
+        ],
+        "summary": "Get workspace state",
+        "description": "Return the current snapshot of a GWT workspace.",
+        "operationId": "gwt_state_api_gwt_state_get",
+        "parameters": [
+          {
+            "name": "workspace_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "工作空间 ID",
+              "title": "Workspace Id"
+            },
+            "description": "工作空间 ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/gwt/reset": {
+      "post": {
+        "tags": [
+          "gwt"
+        ],
+        "summary": "Reset workspace",
+        "description": "Reset a GWT workspace, clearing contents and cycles.",
+        "operationId": "gwt_reset_api_gwt_reset_post",
+        "parameters": [
+          {
+            "name": "workspace_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "工作空间 ID",
+              "title": "Workspace Id"
+            },
+            "description": "工作空间 ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/": {
+      "get": {
+        "summary": "Serve Ui Index",
+        "operationId": "serve_ui_index__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/{full_path}": {
+      "get": {
+        "summary": "Serve Ui Spa",
+        "description": "SPA catch-all — serves index.html for any non-API route.",
+        "operationId": "serve_ui_spa__full_path__get",
+        "parameters": [
+          {
+            "name": "full_path",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Full Path"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/llm/providers/switch": {
+      "post": {
+        "summary": "Llm Switch Provider",
+        "description": "Runtime hot-switch: register or update an LLM provider.",
+        "operationId": "llm_switch_provider_api_llm_providers_switch_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SwitchProviderRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/llm/providers": {
+      "get": {
+        "summary": "Llm List Providers",
+        "description": "List all configured LLM providers.",
+        "operationId": "llm_list_providers_api_llm_providers_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AgentConfigSchema": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id",
+            "description": "Agent 唯一 ID",
+            "examples": [
+              "agent-001"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "description": "Agent 显示名称",
+            "default": "default"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model",
+            "description": "使用的模型名称",
+            "default": "deepseek-v4-flash"
+          },
+          "system_prompt": {
+            "type": "string",
+            "title": "System Prompt",
+            "description": "系统提示词",
+            "default": "You are a helpful AI assistant."
+          },
+          "skills": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Skills",
+            "description": "Agent 启用的技能列表"
+          },
+          "expert_kit": {
+            "type": "string",
+            "title": "Expert Kit",
+            "description": "绑定的专家套件名称（留空则不绑定）",
+            "default": ""
+          },
+          "temperature": {
+            "type": "number",
+            "maximum": 2.0,
+            "minimum": 0.0,
+            "title": "Temperature",
+            "description": "模型温度参数（0.0-1.0）",
+            "default": 0.7
+          }
+        },
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "title": "AgentConfigSchema"
+      },
+      "AnomalyRequest": {
+        "properties": {
+          "methods": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Methods",
+            "description": "异常检测方法列表",
+            "examples": [
+              "zscore",
+              "rules"
+            ]
+          },
+          "data": {
+            "anyOf": [
+              {
+                "items": {},
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data",
+            "description": "数据（行列表）"
+          },
+          "data_columns": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data Columns",
+            "description": "data 列名"
+          }
+        },
+        "type": "object",
+        "title": "AnomalyRequest"
+      },
+      "ChatRequest": {
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 10000,
+            "minLength": 1,
+            "title": "Query",
+            "description": "用户查询文本（自然语言）",
+            "examples": [
+              "查询广东基地上月缺货率"
+            ]
+          },
+          "agent_id": {
+            "type": "string",
+            "title": "Agent Id",
+            "description": "指定 Agent ID（不指定则使用默认 Agent）",
+            "default": "default",
+            "examples": [
+              "agent-001"
+            ]
+          },
+          "model": {
+            "type": "string",
+            "title": "Model",
+            "description": "覆盖默认模型（留空使用 Agent 配置）",
+            "default": "",
+            "examples": [
+              "deepseek-v4-flash"
+            ]
+          },
+          "conversation_id": {
+            "type": "string",
+            "title": "Conversation Id",
+            "description": "会话 ID（用于上下文连续性）",
+            "default": "",
+            "examples": [
+              "conv-2026-07-25-001"
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "query"
+        ],
+        "title": "ChatRequest"
+      },
+      "ChatResponse": {
+        "properties": {
+          "reply": {
+            "type": "string",
+            "title": "Reply",
+            "description": "模型回复文本"
+          },
+          "trace_id": {
+            "type": "string",
+            "title": "Trace Id",
+            "description": "追踪 ID（用于排查）",
+            "default": ""
+          },
+          "skills_used": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Skills Used",
+            "description": "本次调用使用的技能列表"
+          }
+        },
+        "type": "object",
+        "required": [
+          "reply"
+        ],
+        "title": "ChatResponse"
+      },
+      "CodeGraphIndexRequest": {
+        "properties": {
+          "path": {
+            "type": "string",
+            "title": "Path",
+            "default": "."
+          },
+          "source_dir": {
+            "type": "string",
+            "title": "Source Dir",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "title": "CodeGraphIndexRequest"
+      },
+      "CodeGraphSearchRequest": {
+        "properties": {
+          "query": {
+            "type": "string",
+            "title": "Query"
+          },
+          "limit": {
+            "type": "integer",
+            "title": "Limit",
+            "default": 10
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "query"
+        ],
+        "title": "CodeGraphSearchRequest"
+      },
+      "CodeGraphTraverseRequest": {
+        "properties": {
+          "query": {
+            "type": "string",
+            "title": "Query"
+          },
+          "depth": {
+            "type": "integer",
+            "title": "Depth",
+            "default": 5
+          },
+          "limit": {
+            "type": "integer",
+            "title": "Limit",
+            "default": 100
+          }
+        },
+        "type": "object",
+        "required": [
+          "query"
+        ],
+        "title": "CodeGraphTraverseRequest"
+      },
+      "ConfigUpdateRequest": {
+        "properties": {
+          "llm": {
+            "type": "object",
+            "title": "Llm",
+            "description": "LLM 配置覆盖（model/provider/base_url/api_key/...）"
+          },
+          "memory": {
+            "type": "object",
+            "title": "Memory",
+            "description": "记忆模块配置（backend/ttl/...）"
+          },
+          "desktop": {
+            "type": "object",
+            "title": "Desktop",
+            "description": "桌面端配置（api_port/auth/...）"
+          },
+          "learning": {
+            "type": "object",
+            "title": "Learning",
+            "description": "学习循环配置（enabled/threshold/...）"
+          }
+        },
+        "type": "object",
+        "title": "ConfigUpdateRequest"
+      },
+      "DocumentResponse": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success",
+            "description": "是否成功"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text",
+            "description": "提取的文本（前 5000 字符）",
+            "default": ""
+          },
+          "pages": {
+            "type": "integer",
+            "title": "Pages",
+            "description": "页数",
+            "default": 0
+          },
+          "tables": {
+            "type": "integer",
+            "title": "Tables",
+            "description": "识别的表格数量",
+            "default": 0
+          },
+          "formulas": {
+            "type": "integer",
+            "title": "Formulas",
+            "description": "识别的公式数量",
+            "default": 0
+          },
+          "doc_type": {
+            "type": "string",
+            "title": "Doc Type",
+            "description": "识别出的文档类型",
+            "default": "",
+            "examples": [
+              "report"
+            ]
+          },
+          "error": {
+            "type": "string",
+            "title": "Error",
+            "description": "错误信息（成功时为空）",
+            "default": ""
+          },
+          "duration_ms": {
+            "type": "number",
+            "title": "Duration Ms",
+            "description": "处理耗时（毫秒）",
+            "default": 0.0
+          }
+        },
+        "type": "object",
+        "required": [
+          "success"
+        ],
+        "title": "DocumentResponse"
+      },
+      "ForecastRequest": {
+        "properties": {
+          "periods": {
+            "type": "integer",
+            "maximum": 120.0,
+            "minimum": 1.0,
+            "title": "Periods",
+            "description": "预测未来期数",
+            "default": 3
+          },
+          "freq": {
+            "type": "string",
+            "title": "Freq",
+            "description": "采样频率（ME=月、QE=季、D=天、h=小时）",
+            "default": "ME",
+            "examples": [
+              "ME"
+            ]
+          },
+          "model": {
+            "type": "string",
+            "title": "Model",
+            "description": "预测模型（auto/arima/exp_smooth/linear）",
+            "default": "auto",
+            "examples": [
+              "auto"
+            ]
+          },
+          "data": {
+            "anyOf": [
+              {
+                "items": {},
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data",
+            "description": "历史数据（行列表，首列为时间）"
+          },
+          "data_columns": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data Columns",
+            "description": "data 列名",
+            "examples": [
+              "ds",
+              "y"
+            ]
+          }
+        },
+        "type": "object",
+        "title": "ForecastRequest"
+      },
+      "GWTCycleRequest": {
+        "properties": {
+          "contents": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Contents",
+            "description": "进入工作空间的内容列表（每项需含 content_type/source/payload）"
+          },
+          "workspace_id": {
+            "type": "string",
+            "title": "Workspace Id",
+            "description": "工作空间 ID（留空则新建）",
+            "default": ""
+          },
+          "project_id": {
+            "type": "string",
+            "title": "Project Id",
+            "description": "CodeGraph 项目 ID（启用代码专家）",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "contents"
+        ],
+        "title": "GWTCycleRequest"
+      },
+      "GWTResponse": {
+        "properties": {
+          "workspace_id": {
+            "type": "string",
+            "title": "Workspace Id",
+            "description": "工作空间 ID"
+          },
+          "cycles": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Cycles",
+            "description": "认知周期结果"
+          },
+          "summary": {
+            "type": "object",
+            "title": "Summary",
+            "description": "周期摘要"
+          }
+        },
+        "type": "object",
+        "required": [
+          "workspace_id"
+        ],
+        "title": "GWTResponse"
+      },
+      "GWTThinkRequest": {
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Query",
+            "description": "用户查询",
+            "examples": [
+              "分析 refactor 影响范围"
+            ]
+          },
+          "workspace_id": {
+            "type": "string",
+            "title": "Workspace Id",
+            "description": "工作空间 ID（留空则新建）",
+            "default": ""
+          },
+          "project_id": {
+            "type": "string",
+            "title": "Project Id",
+            "description": "CodeGraph 项目 ID（启用代码专家）",
+            "default": ""
+          },
+          "cycle_period_ms": {
+            "type": "number",
+            "maximum": 1000.0,
+            "minimum": 50.0,
+            "title": "Cycle Period Ms",
+            "description": "认知周期时长（毫秒）",
+            "default": 150.0
+          },
+          "max_cycles": {
+            "type": "integer",
+            "maximum": 20.0,
+            "minimum": 1.0,
+            "title": "Max Cycles",
+            "description": "最大认知周期数",
+            "default": 3
+          }
+        },
+        "type": "object",
+        "required": [
+          "query"
+        ],
+        "title": "GWTThinkRequest"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "uptime_seconds": {
+            "type": "number",
+            "title": "Uptime Seconds"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "uptime_seconds",
+          "version"
+        ],
+        "title": "HealthResponse"
+      },
+      "InstallDepsRequest": {
+        "properties": {
+          "group": {
+            "type": "string",
+            "title": "Group",
+            "description": "依赖组名（all/analysis/document/voice/...）",
+            "default": "all",
+            "examples": [
+              "analysis"
+            ]
+          }
+        },
+        "type": "object",
+        "title": "InstallDepsRequest"
+      },
+      "KBAddTextRequest": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "title": "Text",
+            "description": "要添加的文本内容（将自动分块+嵌入）"
+          },
+          "kb_name": {
+            "type": "string",
+            "title": "Kb Name",
+            "description": "目标知识库名",
+            "default": "default",
+            "examples": [
+              "product-manual"
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "title": "KBAddTextRequest"
+      },
+      "KBCreateRequest": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "description": "知识库名称（唯一）",
+            "examples": [
+              "product-manual"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "title": "Description",
+            "description": "知识库描述",
+            "default": "",
+            "examples": [
+              "产品手册与 FAQ"
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "KBCreateRequest"
+      },
+      "KBSearchRequest": {
+        "properties": {
+          "query": {
+            "type": "string",
+            "title": "Query",
+            "description": "检索查询",
+            "examples": [
+              "退货政策"
+            ]
+          },
+          "kb_name": {
+            "type": "string",
+            "title": "Kb Name",
+            "description": "知识库名",
+            "default": "default",
+            "examples": [
+              "product-manual"
+            ]
+          },
+          "top_k": {
+            "type": "integer",
+            "maximum": 50.0,
+            "minimum": 1.0,
+            "title": "Top K",
+            "description": "返回 top-k 片段",
+            "default": 5
+          }
+        },
+        "type": "object",
+        "required": [
+          "query"
+        ],
+        "title": "KBSearchRequest"
+      },
+      "LoginRequest": {
+        "properties": {
+          "username": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Username",
+            "description": "用户名",
+            "examples": [
+              "admin"
+            ]
+          },
+          "password": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Password",
+            "description": "密码",
+            "examples": [
+              ""
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "username",
+          "password"
+        ],
+        "title": "LoginRequest"
+      },
+      "LoginResponse": {
+        "properties": {
+          "access_token": {
+            "type": "string",
+            "title": "Access Token",
+            "description": "JWT 访问令牌（用于后续请求 Authorization 头）"
+          },
+          "refresh_token": {
+            "type": "string",
+            "title": "Refresh Token",
+            "description": "JWT 刷新令牌（用于获取新 access_token）"
+          },
+          "token_type": {
+            "type": "string",
+            "title": "Token Type",
+            "description": "令牌类型，固定为 bearer",
+            "default": "bearer"
+          },
+          "role": {
+            "type": "string",
+            "title": "Role",
+            "description": "用户角色（admin/viewer）",
+            "examples": [
+              "admin"
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "access_token",
+          "refresh_token",
+          "role"
+        ],
+        "title": "LoginResponse"
+      },
+      "OLAPRequest": {
+        "properties": {
+          "measure": {
+            "type": "string",
+            "title": "Measure",
+            "description": "度量列名（待聚合的数值列）",
+            "examples": [
+              "shortage_rate"
+            ]
+          },
+          "rows": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Rows",
+            "description": "行维度列表",
+            "examples": [
+              "base"
+            ]
+          },
+          "columns": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Columns",
+            "description": "列维度列表（用于 pivot）",
+            "examples": [
+              "month"
+            ]
+          },
+          "data": {
+            "anyOf": [
+              {
+                "items": {},
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data",
+            "description": "原始数据（行列表）",
+            "examples": [
+              [
+                "广东",
+                "2026-06",
+                12.5
+              ],
+              [
+                "福建",
+                "2026-06",
+                8.3
+              ]
+            ]
+          },
+          "data_columns": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data Columns",
+            "description": "data 对应的列名",
+            "examples": [
+              "base",
+              "month",
+              "shortage_rate"
+            ]
+          },
+          "filters": {
+            "type": "object",
+            "title": "Filters",
+            "description": "过滤条件 {列名: 值}",
+            "examples": [
+              {
+                "month": "2026-06"
+              }
+            ]
+          },
+          "agg": {
+            "type": "string",
+            "title": "Agg",
+            "description": "聚合函数（avg/sum/min/max/count）",
+            "default": "avg",
+            "examples": [
+              "avg"
+            ]
+          },
+          "operation": {
+            "type": "string",
+            "title": "Operation",
+            "description": "操作类型（drill/pivot/slice/rank/compare）",
+            "default": "drill",
+            "examples": [
+              "drill"
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "measure",
+          "rows"
+        ],
+        "title": "OLAPRequest"
+      },
+      "OrchestrateRequest": {
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Query",
+            "description": "要编排的查询",
+            "examples": [
+              "对比广东和福建基地上月缺货率"
+            ]
+          },
+          "agent_id": {
+            "type": "string",
+            "title": "Agent Id",
+            "description": "起始 Agent ID",
+            "default": "default",
+            "examples": [
+              "agent-001"
+            ]
+          },
+          "context": {
+            "type": "object",
+            "title": "Context",
+            "description": "附加上下文（会话/用户/业务字段）"
+          }
+        },
+        "type": "object",
+        "required": [
+          "query"
+        ],
+        "title": "OrchestrateRequest"
+      },
+      "OrchestrateResponse": {
+        "properties": {
+          "response": {
+            "type": "string",
+            "title": "Response",
+            "description": "最终回复"
+          },
+          "tasks": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Tasks",
+            "description": "执行的子任务列表"
+          },
+          "handoffs": {
+            "items": {
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Handoffs",
+            "description": "Agent 之间的交接记录"
+          },
+          "duration_ms": {
+            "type": "number",
+            "title": "Duration Ms",
+            "description": "总耗时（毫秒）",
+            "default": 0.0
+          }
+        },
+        "type": "object",
+        "required": [
+          "response"
+        ],
+        "title": "OrchestrateResponse"
+      },
+      "OrgSummaryResponse": {
+        "properties": {
+          "total_calls": {
+            "type": "integer",
+            "title": "Total Calls"
+          },
+          "total_prompt_tokens": {
+            "type": "integer",
+            "title": "Total Prompt Tokens"
+          },
+          "total_completion_tokens": {
+            "type": "integer",
+            "title": "Total Completion Tokens"
+          },
+          "total_tokens": {
+            "type": "integer",
+            "title": "Total Tokens"
+          },
+          "quota_used_pct": {
+            "type": "number",
+            "title": "Quota Used Pct"
+          },
+          "quota_remaining": {
+            "type": "integer",
+            "title": "Quota Remaining"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total_calls",
+          "total_prompt_tokens",
+          "total_completion_tokens",
+          "total_tokens",
+          "quota_used_pct",
+          "quota_remaining"
+        ],
+        "title": "OrgSummaryResponse"
+      },
+      "ProviderRegisterRequest": {
+        "properties": {
+          "provider": {
+            "type": "string",
+            "title": "Provider",
+            "description": "Provider name: wecom/feishu/google/microsoft"
+          },
+          "client_id": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Client Id"
+          },
+          "client_secret": {
+            "type": "string",
+            "minLength": 1,
+            "title": "Client Secret"
+          },
+          "redirect_uri": {
+            "type": "string",
+            "title": "Redirect Uri",
+            "description": "OAuth callback URL",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "provider",
+          "client_id",
+          "client_secret"
+        ],
+        "title": "ProviderRegisterRequest"
+      },
+      "QuotaResponse": {
+        "properties": {
+          "used": {
+            "type": "integer",
+            "title": "Used"
+          },
+          "limit": {
+            "type": "integer",
+            "title": "Limit"
+          },
+          "remaining": {
+            "type": "integer",
+            "title": "Remaining"
+          },
+          "percent": {
+            "type": "number",
+            "title": "Percent"
+          },
+          "reset_at": {
+            "type": "string",
+            "title": "Reset At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "used",
+          "limit",
+          "remaining",
+          "percent",
+          "reset_at"
+        ],
+        "title": "QuotaResponse"
+      },
+      "QuotaSetRequest": {
+        "properties": {
+          "org_id": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Org Id"
+          },
+          "monthly_limit": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Monthly Limit",
+            "description": "Monthly token limit"
+          },
+          "reset_day": {
+            "type": "integer",
+            "maximum": 28.0,
+            "minimum": 1.0,
+            "title": "Reset Day",
+            "description": "Billing cycle reset day",
+            "default": 1
+          }
+        },
+        "type": "object",
+        "required": [
+          "org_id",
+          "monthly_limit"
+        ],
+        "title": "QuotaSetRequest"
+      },
+      "ReadinessResponse": {
+        "properties": {
+          "ready": {
+            "type": "boolean",
+            "title": "Ready"
+          },
+          "checks": {
+            "additionalProperties": {
+              "type": "object"
+            },
+            "type": "object",
+            "title": "Checks"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ready",
+          "checks"
+        ],
+        "title": "ReadinessResponse"
+      },
+      "RefreshRequest": {
+        "properties": {
+          "refresh_token": {
+            "type": "string",
+            "title": "Refresh Token",
+            "description": "刷新令牌（来自 /api/auth/login）"
+          }
+        },
+        "type": "object",
+        "required": [
+          "refresh_token"
+        ],
+        "title": "RefreshRequest"
+      },
+      "SQLRequest": {
+        "properties": {
+          "query": {
+            "type": "string",
+            "title": "Query",
+            "description": "自然语言查询",
+            "examples": [
+              "查询上月各基地缺货率"
+            ]
+          },
+          "table": {
+            "type": "string",
+            "title": "Table",
+            "description": "目标表名（留空使用默认 data）",
+            "default": ""
+          },
+          "context": {
+            "type": "object",
+            "title": "Context",
+            "description": "DDL/列名等上下文"
+          }
+        },
+        "type": "object",
+        "required": [
+          "query"
+        ],
+        "title": "SQLRequest"
+      },
+      "SSOProvidersResponse": {
+        "properties": {
+          "providers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Providers"
+          },
+          "configured": {
+            "type": "boolean",
+            "title": "Configured"
+          }
+        },
+        "type": "object",
+        "required": [
+          "providers",
+          "configured"
+        ],
+        "title": "SSOProvidersResponse"
+      },
+      "SwitchProviderRequest": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "api_key": {
+            "type": "string",
+            "title": "Api Key",
+            "default": ""
+          },
+          "base_url": {
+            "type": "string",
+            "title": "Base Url",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "SwitchProviderRequest"
+      },
+      "UploadPath": {
+        "properties": {
+          "path": {
+            "type": "string",
+            "title": "Path",
+            "description": "本地文件绝对路径",
+            "examples": [
+              "/Users/me/report.pdf"
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "path"
+        ],
+        "title": "UploadPath"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    },
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "从 POST /api/auth/login 获取 access_token"
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "health",
+      "description": "健康检查 + 元信息"
+    },
+    {
+      "name": "hub",
+      "description": "社区 Hub 生态"
+    },
+    {
+      "name": "registry",
+      "description": "社区 Registry"
+    },
+    {
+      "name": "multimodal",
+      "description": "多模态网关"
+    },
+    {
+      "name": "workflow",
+      "description": "工作流引擎"
+    },
+    {
+      "name": "observability",
+      "description": "可观测性"
+    },
+    {
+      "name": "dashboard",
+      "description": "Dashboard 聚合指标"
+    },
+    {
+      "name": "auth",
+      "description": "认证/授权"
+    },
+    {
+      "name": "chat",
+      "description": "对话接口（流式/同步）"
+    },
+    {
+      "name": "agents",
+      "description": "Agent 管理"
+    },
+    {
+      "name": "skills",
+      "description": "技能列表"
+    },
+    {
+      "name": "kits",
+      "description": "套件（技能合集）"
+    },
+    {
+      "name": "plugins",
+      "description": "插件生命周期"
+    },
+    {
+      "name": "memory",
+      "description": "长期记忆查询"
+    },
+    {
+      "name": "learning",
+      "description": "自学习技能审批"
+    },
+    {
+      "name": "admin",
+      "description": "管理员功能（审计/配置）"
+    },
+    {
+      "name": "olap",
+      "description": "OLAP 数据分析"
+    }
+  ],
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8765",
+      "description": "Local Desktop"
+    },
+    {
+      "url": "http://localhost:8765",
+      "description": "Local (loopback)"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "my_skill",
+  "version": "0.1.0",
+  "description": "demo",
+  "category": "custom",
+  "author": "me",
+  "license": "MIT"
+}

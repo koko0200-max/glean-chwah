@@ -1,0 +1,1 @@
+{"ts": "20260730T180012Z", "skill_name": "risky-skill", "stage": "rolled_back", "origin_url": null, "origin_title": null, "source": null, "kind": null, "skill_file": null, "branch": "forage/l1-20260101T000000Z", "commit_sha": "909664afe82046eddaee71ac783d403bdfb92fc6", "verdict": "REJECT", "note": "post-merge regression; auto-rolled back to pre-merge master"}

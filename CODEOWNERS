@@ -1,0 +1,30 @@
+# CODEOWNERS — required reviewers per area (§5.8)
+#
+# Every PR touching a path below needs a review from the listed owner.
+# The senior-developer review is mandatory for security-sensitive surfaces.
+
+# Default owners for everything in the repo.
+*                       @koko0200
+
+# Backend core engine — require senior-dev review.
+/gleanchwah/core/        @koko0200
+/gleanchwah/engine/      @koko0200
+/gleanchwah/learning/    @koko0200
+/gleanchwah/rag/         @koko0200
+
+# Security-sensitive surfaces (all plugin + auth + secrets code).
+/gleanchwah/security/        @koko0200
+/gleanchwah/core/plugin_manager.py  @koko0200
+/desktop/server/             @koko0200
+
+# Enterprise / multi-tenant.
+/gleanchwah/enterprise/      @koko0200
+/gleanchwah/multi_tenant/     @koko0200
+
+# Frontend desktop.
+/desktop/ui/             @koko0200
+
+# CI / release engineering.
+/.github/                @koko0200
+/pyproject.toml          @koko0200
+/requirements*.txt       @koko0200

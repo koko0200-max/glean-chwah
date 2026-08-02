@@ -1,0 +1,13 @@
+# Self-contained desktop runtime (PyInstaller) build dependencies.
+# Installed in CI and locally BEFORE running tools/build_desktop_runtime.py.
+#
+# - pyinstaller: freezes the Python interpreter + gleanchwah + deps into one exe.
+# - -e .[security]: editable install of gleanchwah + core deps, plus the
+#   prometheus-client / opentelemetry deps used by gleanchwah.observability.
+# - pandas / numpy: required by gleanchwah.engine.* (OLAP / forecast / anomaly)
+#   but intentionally NOT in [project].dependencies (they are heavy); the frozen
+#   runtime needs them, so they are pinned here explicitly.
+pyinstaller>=6.11
+-e .[security]
+pandas
+numpy

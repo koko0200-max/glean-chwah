@@ -1,0 +1,29 @@
+{
+  "name": "finance-pack",
+  "description": "金融风控全套装 — 风险评估、信用评级、投资尽调",
+  "version": "0.1.0",
+  "skills": [
+    "db_query",
+    "data_table",
+    "chart_gen",
+    "calculator",
+    "code_execution"
+  ],
+  "agents": [
+    "financial-risk-analyst",
+    "report-writer"
+  ],
+  "workflows": [
+    "risk-assessment-pipeline"
+  ],
+  "prompts": [
+    "risk-assessment",
+    "credit-analysis",
+    "investment-brief"
+  ],
+  "dependencies": {
+    "gleanchwah": ">=0.5.0"
+  },
+  "author": "gleanchwah-team",
+  "license": "MIT"
+}

@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GleanChwah Hub — 社区生态中心</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --card: #ffffff;
+      --border: #e9ecef;
+      --text: #212529;
+      --text-muted: #6c757d;
+      --primary: #4f46e5;
+      --primary-light: #eef2ff;
+      --success: #16a34a;
+      --warning: #d97706;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo { font-size: 24px; font-weight: 700; color: var(--primary); }
+    .logo span { color: var(--text-muted); font-weight: 400; font-size: 14px; margin-left: 8px; }
+    .search-bar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .search-input {
+      padding: 8px 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      width: 280px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .search-input:focus { border-color: var(--primary); }
+    .btn {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: opacity 0.2s;
+    }
+    .btn:hover { opacity: 0.85; }
+    .btn-primary { background: var(--primary); color: white; }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .stat-value { font-size: 32px; font-weight: 700; color: var(--primary); }
+    .stat-label { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+    .section { margin-bottom: 32px; }
+    .section-title {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-title .badge {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 12px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+    .card-name { font-size: 16px; font-weight: 600; }
+    .card-version {
+      font-size: 11px;
+      color: var(--text-muted);
+      background: var(--bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .card-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+    .tag {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 12px;
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .tabs {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .tab {
+      padding: 8px 16px;
+      cursor: pointer;
+      border: none;
+      background: none;
+      font-size: 14px;
+      color: var(--text-muted);
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+    }
+    .tab:hover { color: var(--text); }
+    .tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      font-weight: 500;
+    }
+    .empty {
+      text-align: center;
+      padding: 48px;
+      color: var(--text-muted);
+    }
+    .footer {
+      text-align: center;
+      padding: 32px;
+      color: var(--text-muted);
+      font-size: 13px;
+      border-top: 1px solid var(--border);
+      margin-top: 48px;
+    }
+    .footer a { color: var(--primary); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="logo">GleanChwah Hub <span>社区生态中心</span></div>
+    <div class="search-bar">
+      <input type="text" class="search-input" id="searchInput" placeholder="搜索提示词、Agent、工作流..." onkeydown="if(event.key==='Enter')doSearch()">
+      <button class="btn btn-primary" onclick="doSearch()">搜索</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <!-- Stats -->
+  <div class="stats-row" id="statsRow">
+    <div class="stat-card"><div class="stat-value" id="statPrompts">-</div><div class="stat-label">提示词模板</div></div>
+    <div class="stat-card"><div class="stat-value" id="statAgents">-</div><div class="stat-label">Agent 模板</div></div>
+    <div class="stat-card"><div class="stat-value" id="statWorkflows">-</div><div class="stat-label">工作流模板</div></div>
+    <div class="stat-card"><div class="stat-value" id="statPacks">-</div><div class="stat-label">技能包</div></div>
+    <div class="stat-card"><div class="stat-value" id="statMcp">-</div><div class="stat-label">MCP 服务器</div></div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('prompts')">提示词</button>
+    <button class="tab" onclick="switchTab('agents')">Agent</button>
+    <button class="tab" onclick="switchTab('workflows')">工作流</button>
+    <button class="tab" onclick="switchTab('packs')">技能包</button>
+    <button class="tab" onclick="switchTab('mcp')">MCP 服务器</button>
+  </div>
+
+  <!-- Content -->
+  <div class="section">
+    <div class="grid" id="contentGrid"></div>
+  </div>
+</div>
+
+<div class="footer">
+  <p>GleanChwah Hub — <a href="https://gitee.com/koko0200/glean-chwah">Gitee 仓库</a> | 社区治理: <a href="community/GOVERNANCE.md">GOVERNANCE.md</a></p>
+</div>
+
+<script>
+const API_BASE = window.location.origin;
+let currentTab = 'prompts';
+let allData = {};
+
+async function fetchStats() {
+  try {
+    const res = await fetch(`${API_BASE}/api/hub/stats`);
+    const data = await res.json();
+    document.getElementById('statPrompts').textContent = data.prompts || 0;
+    document.getElementById('statAgents').textContent = data.agents || 0;
+    document.getElementById('statWorkflows').textContent = data.workflows || 0;
+    document.getElementById('statPacks').textContent = data.packs || 0;
+    document.getElementById('statMcp').textContent = data.mcp_servers || 0;
+  } catch(e) { console.error('Stats fetch failed:', e); }
+}
+
+async function fetchList() {
+  try {
+    const res = await fetch(`${API_BASE}/api/hub/list`);
+    allData = await res.json();
+    renderTab();
+  } catch(e) {
+    console.error('List fetch failed:', e);
+    // Fallback: show empty state
+    document.getElementById('contentGrid').innerHTML = '<div class="empty">无法连接 API 服务器。请确保 <code>gleanchwah desktop</code> 正在运行。</div>';
+  }
+}
+
+function renderTab() {
+  const grid = document.getElementById('contentGrid');
+  let items = [];
+
+  switch(currentTab) {
+    case 'prompts':
+      items = (allData.prompts || []).map(p => ({
+        name: p.name, desc: p.description, version: '', tags: (p.tags || '').split(',').filter(Boolean),
+        meta: `分类: ${p.category || 'N/A'}`
+      }));
+      break;
+    case 'agents':
+      items = (allData.agents || []).map(a => ({
+        name: a.name, desc: a.description, version: '', tags: (a.tags || '').split(',').filter(Boolean),
+        meta: `角色: ${a.role || 'N/A'}`
+      }));
+      break;
+    case 'workflows':
+      items = (allData.workflows || []).map(w => ({
+        name: w.name, desc: w.description, version: '', tags: [],
+        meta: `节点: ${w.nodes || 0} | 触发: ${w.trigger || 'manual'}`
+      }));
+      break;
+    case 'packs':
+      items = (allData.packs || []).map(p => ({
+        name: p.name, desc: p.description, version: '', tags: [],
+        meta: `技能: ${p.skills || 0} | Agent: ${p.agents || 0} | 工作流: ${p.workflows || 0}`
+      }));
+      break;
+    case 'mcp':
+      items = (allData.mcp_servers || []).map(m => ({
+        name: m.name, desc: m.description, version: '', tags: (m.tools || '').split(',').filter(Boolean).slice(0, 3),
+        meta: `传输: ${m.transport || 'stdio'}`
+      }));
+      break;
+  }
+
+  if (items.length === 0) {
+    grid.innerHTML = '<div class="empty">暂无资源</div>';
+    return;
+  }
+
+  grid.innerHTML = items.map(item => `
+    <div class="card">
+      <div class="card-header">
+        <div class="card-name">${escapeHtml(item.name)}</div>
+        ${item.version ? `<div class="card-version">v${item.version}</div>` : ''}
+      </div>
+      <div class="card-desc">${escapeHtml(item.desc)}</div>
+      ${item.tags.length > 0 ? `<div class="card-tags">${item.tags.map(t => `<span class="tag">${escapeHtml(t.trim())}</span>`).join('')}</div>` : ''}
+      <div class="card-meta"><span>${escapeHtml(item.meta)}</span></div>
+    </div>
+  `).join('');
+}
+
+function switchTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  event.target.classList.add('active');
+  renderTab();
+}
+
+async function doSearch() {
+  const query = document.getElementById('searchInput').value.trim();
+  if (!query) { fetchList(); return; }
+
+  try {
+    const res = await fetch(`${API_BASE}/api/hub/search?q=${encodeURIComponent(query)}`);
+    const data = await res.json();
+
+    const grid = document.getElementById('contentGrid');
+    const all = [
+      ...(data.prompts || []).map(p => ({type: '提示词', name: p.name, desc: p.description, tags: (p.tags||'').split(',').filter(Boolean)})),
+      ...(data.agents || []).map(a => ({type: 'Agent', name: a.name, desc: a.description, tags: []})),
+      ...(data.workflows || []).map(w => ({type: '工作流', name: w.name, desc: w.description, tags: []})),
+      ...(data.packs || []).map(p => ({type: '技能包', name: p.name, desc: p.description, tags: []})),
+      ...(data.mcp_servers || []).map(m => ({type: 'MCP', name: m.name, desc: m.description, tags: []})),
+    ];
+
+    if (all.length === 0) {
+      grid.innerHTML = `<div class="empty">未找到与 "${escapeHtml(query)}" 相关的资源</div>`;
+      return;
+    }
+
+    grid.innerHTML = all.map(item => `
+      <div class="card">
+        <div class="card-header">
+          <div class="card-name">${escapeHtml(item.name)}</div>
+          <div class="card-version">${escapeHtml(item.type)}</div>
+        </div>
+        <div class="card-desc">${escapeHtml(item.desc)}</div>
+        ${item.tags.length > 0 ? `<div class="card-tags">${item.tags.map(t => `<span class="tag">${escapeHtml(t.trim())}</span>`).join('')}</div>` : ''}
+      </div>
+    `).join('');
+  } catch(e) {
+    console.error('Search failed:', e);
+  }
+}
+
+function escapeHtml(str) {
+  const div = document.createElement('div');
+  div.textContent = str || '';
+  return div.innerHTML;
+}
+
+// Init
+fetchStats();
+fetchList();
+</script>
+
+</body>
+</html>

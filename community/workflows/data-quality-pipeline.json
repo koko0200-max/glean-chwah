@@ -1,0 +1,13 @@
+{
+  "name": "data-quality-pipeline",
+  "description": "数据质量检测：加载 → 完整性检查 → 异常检测 → 质量报告",
+  "version": "0.1.0",
+  "trigger": {"type": "manual"},
+  "nodes": [
+    {"id": "load", "type": "skill", "skill": "data_table", "params": {"operation": "load", "source": "{input_file}"}},
+    {"id": "completeness", "type": "skill", "skill": "data_table", "input_from": "load", "params": {"operation": "info"}},
+    {"id": "anomaly", "type": "agent", "agent": "data-scientist", "input_from": "load", "prompt": "对数据进行异常检测，识别缺失值、离群点和数据质量问题"},
+    {"id": "report", "type": "agent", "agent": "report-writer", "input_from": ["completeness", "anomaly"], "prompt": "生成数据质量检测报告"}
+  ],
+  "edges": [["load", "completeness"], ["load", "anomaly"], ["completeness", "report"], ["anomaly", "report"]]
+}

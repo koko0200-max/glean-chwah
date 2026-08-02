@@ -1,0 +1,1 @@
+{"run_id": "20260731T024729224402", "workflow": "test-wf", "started_at": "2026-07-31T02:47:29.224402+00:00", "finished_at": "2026-07-31T02:47:29.227436+00:00", "status": "success", "node_status": {"calc": "success", "transform": "success", "summarize": "success"}, "outputs": {"calc": "6 * 7 = 42", "transform": 43, "summarize": "[prompt] result=6 * 7 = 42"}, "error": ""}

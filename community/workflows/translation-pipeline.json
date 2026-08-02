@@ -1,0 +1,55 @@
+{
+  "name": "translation-pipeline",
+  "description": "多语言翻译流水线 — 检测语言 → 翻译 → 校对 → 输出",
+  "version": "0.1.0",
+  "trigger": {
+    "type": "manual"
+  },
+  "nodes": [
+    {
+      "id": "detect",
+      "type": "skill",
+      "skill": "knowledge_base",
+      "params": {
+        "action": "detect_language"
+      }
+    },
+    {
+      "id": "translate",
+      "type": "agent",
+      "agent": "default",
+      "input_from": "detect",
+      "prompt": "翻译为{target_lang}，保留专业术语"
+    },
+    {
+      "id": "proofread",
+      "type": "agent",
+      "agent": "default",
+      "input_from": "translate",
+      "prompt": "校对翻译质量，修正不准确之处"
+    },
+    {
+      "id": "export",
+      "type": "skill",
+      "skill": "doc_processing",
+      "input_from": "proofread",
+      "params": {
+        "format": "txt"
+      }
+    }
+  ],
+  "edges": [
+    [
+      "detect",
+      "translate"
+    ],
+    [
+      "translate",
+      "proofread"
+    ],
+    [
+      "proofread",
+      "export"
+    ]
+  ]
+}

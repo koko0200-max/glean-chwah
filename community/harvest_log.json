@@ -1,0 +1,63 @@
+[
+  {
+    "date": "2026-07-28",
+    "dry_run": false,
+    "new_prompts": [
+      "rag-synthesis",
+      "few-shot-classifier",
+      "chain-of-thought",
+      "self-critique",
+      "summarization-map-reduce",
+      "sql-expert",
+      "devops-engineer",
+      "ux-designer",
+      "data-journalist",
+      "technical-writer"
+    ],
+    "new_agents": [
+      "research-crew-coordinator",
+      "creative-writer",
+      "qa-tester",
+      "customer-success-manager",
+      "product-manager"
+    ],
+    "new_workflows": [
+      "flowchart-generator",
+      "translation-pipeline",
+      "content-moderation"
+    ],
+    "new_mcp_servers": [
+      "desktop-commander",
+      "mcp-server-generator",
+      "brave-search",
+      "github-mcp",
+      "slack-mcp"
+    ],
+    "total_new": 23,
+    "total_registry": 81
+  },
+  {
+    "date": "2026-07-29",
+    "dry_run": false,
+    "new_prompts": [],
+    "new_agents": [],
+    "new_workflows": [],
+    "new_mcp_servers": [],
+    "total_new": 0,
+    "total_registry": 81,
+    "dedup_skipped": 0,
+    "dedup_details": []
+  },
+  {
+    "date": "2026-08-01",
+    "dry_run": false,
+    "new_prompts": [],
+    "new_agents": [],
+    "new_workflows": [],
+    "new_mcp_servers": [],
+    "total_new": 0,
+    "total_registry": 81,
+    "dedup_skipped": 0,
+    "dedup_details": []
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "name": "filesystem",
+  "description": "文件系统 MCP 服务器 — 读写文件、搜索目录、监控变化",
+  "command": [
+    "python",
+    "-m",
+    "mcp_filesystem"
+  ],
+  "transport": "stdio",
+  "tools": [
+    "read_file",
+    "write_file",
+    "list_directory",
+    "search_files",
+    "watch_changes"
+  ],
+  "config": {
+    "allowed_paths": [
+      "~/Documents",
+      "~/Desktop"
+    ]
+  },
+  "install": "pip install mcp-fileserver",
+  "license": "MIT",
+  "version": "0.1.0"
+}

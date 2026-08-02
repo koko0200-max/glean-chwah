@@ -1,0 +1,9 @@
+name,age,salary,department,join_date
+Alice,30,12000,Engineering,2023-01-15
+Bob,25,8000,Sales,2023-03-20
+Charlie,35,15000,Engineering,2022-06-01
+Alice,30,12000,Engineering,2023-01-15
+Diana,28,9500,Marketing,2023-07-10
+Eve,,7500,Sales,2023-02-28
+Frank,45,25000,Engineering,2020-01-01
+Grace,32,11000,Marketing,2022-11-05

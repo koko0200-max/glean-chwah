@@ -1,0 +1,15 @@
+apiVersion: v2
+name: gleanchwah
+description: 拾遗 (GleanChwah) — Universal AI Agent Framework Helm Chart
+type: application
+version: 0.9.2
+appVersion: "0.9.2"
+keywords:
+  - ai-agent
+  - supply-chain
+  - data-analysis
+home: https://gitee.com/koko0200/glean-chwah
+sources:
+  - https://gitee.com/koko0200/glean-chwah
+maintainers:
+  - name: 拾遗团队

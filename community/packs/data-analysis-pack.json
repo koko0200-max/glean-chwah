@@ -1,0 +1,30 @@
+{
+  "name": "data-analysis-pack",
+  "description": "数据分析全套装 — 数据探索、统计分析、可视化报告",
+  "version": "0.1.0",
+  "skills": [
+    "db_query",
+    "data_table",
+    "chart_gen",
+    "code_execution",
+    "calculator"
+  ],
+  "agents": [
+    "data-scientist",
+    "report-writer"
+  ],
+  "workflows": [
+    "data-quality-pipeline",
+    "report-generation-pipeline"
+  ],
+  "prompts": [
+    "sql-generate",
+    "chart-suggest",
+    "anomaly-explain"
+  ],
+  "dependencies": {
+    "gleanchwah": ">=0.5.0"
+  },
+  "author": "gleanchwah-team",
+  "license": "MIT"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "gleanchwah",
+  "version": "0.9.2",
+  "private": true,
+  "description": "拾遗 (GleanChwah) — 通用 AI Agent 框架",
+  "scripts": {
+    "install:all": "cd desktop/ui && npm install && cd ../..",
+    "dev:ui": "cd desktop/ui && npm run dev",
+    "dev:server": "python3 -m desktop.server.api",
+    "dev:electron": "cd desktop && npm run dev",
+    "build:ui": "cd desktop/ui && npm run build",
+    "build:desktop": "cd desktop && npm run build:ui && npm run build:electron",
+    "start": "electron desktop/"
+  },
+  "workspaces": [
+    "desktop/ui",
+    "desktop"
+  ]
+}

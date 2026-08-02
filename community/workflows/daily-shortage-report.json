@@ -1,0 +1,14 @@
+{
+  "name": "daily-shortage-report",
+  "description": "每日缺货分析报告：查询缺货数据 → 分析根因 → 生成报告 → 发送邮件",
+  "version": "0.1.0",
+  "trigger": {"type": "schedule", "cron": "0 8 * * *"},
+  "nodes": [
+    {"id": "query", "type": "skill", "skill": "db_query", "params": {"sql": "SELECT product, warehouse, shortage_qty, date FROM shortage_daily WHERE date = CURRENT_DATE"}},
+    {"id": "analyze", "type": "agent", "agent": "supply-chain-analyst", "input_from": "query", "prompt": "分析今日缺货数据的根因并给出补货建议"},
+    {"id": "chart", "type": "skill", "skill": "chart_gen", "input_from": "query", "params": {"type": "bar", "title": "今日缺货TOP10"}},
+    {"id": "report", "type": "agent", "agent": "report-writer", "input_from": ["analyze", "chart"], "prompt": "生成今日缺货分析报告"},
+    {"id": "send", "type": "skill", "skill": "email", "input_from": "report", "params": {"to": "supply-chain-team@company.com", "subject": "每日缺货分析报告"}}
+  ],
+  "edges": [["query", "analyze"], ["query", "chart"], ["analyze", "report"], ["chart", "report"], ["report", "send"]]
+}

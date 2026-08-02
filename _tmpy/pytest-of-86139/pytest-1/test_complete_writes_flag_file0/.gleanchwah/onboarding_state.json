@@ -1,0 +1,12 @@
+{
+  "current_step": "done",
+  "selected_provider": "ollama",
+  "api_key_verified": false,
+  "selected_kit": "data_analyst",
+  "history": [
+    "choose_provider:ollama",
+    "enter_api_key:OLLAMA_API_KEY=***",
+    "choose_kit:data_analyst",
+    "complete"
+  ]
+}

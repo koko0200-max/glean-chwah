@@ -1,0 +1,30 @@
+{
+  "name": "supply-chain-pack",
+  "description": "供应链管理全套装 — 缺货分析、库存优化、需求预测",
+  "version": "0.1.0",
+  "skills": [
+    "db_query",
+    "data_table",
+    "chart_gen",
+    "calculator",
+    "knowledge_base"
+  ],
+  "agents": [
+    "supply-chain-analyst",
+    "report-writer"
+  ],
+  "workflows": [
+    "daily-shortage-report",
+    "weekly-inventory-review"
+  ],
+  "prompts": [
+    "shortage-analysis",
+    "demand-forecast",
+    "inventory-optimize"
+  ],
+  "dependencies": {
+    "gleanchwah": ">=0.5.0"
+  },
+  "author": "gleanchwah-team",
+  "license": "MIT"
+}

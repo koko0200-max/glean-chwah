@@ -1,0 +1,28 @@
+{
+  "name": "ecommerce-pack",
+  "description": "电商运营全套装 — 商品优化、活动策划、数据分析",
+  "version": "0.1.0",
+  "skills": [
+    "db_query",
+    "data_table",
+    "chart_gen",
+    "calculator",
+    "email"
+  ],
+  "agents": [
+    "ecommerce-operations-specialist",
+    "report-writer"
+  ],
+  "workflows": [
+    "ecommerce-campaign-pipeline"
+  ],
+  "prompts": [
+    "listing-optimize",
+    "campaign-plan"
+  ],
+  "dependencies": {
+    "gleanchwah": ">=0.5.0"
+  },
+  "author": "gleanchwah-team",
+  "license": "MIT"
+}

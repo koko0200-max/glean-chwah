@@ -1,0 +1,10 @@
+{
+  "current_step": "test_connection",
+  "selected_provider": "ollama",
+  "api_key_verified": false,
+  "selected_kit": null,
+  "history": [
+    "choose_provider:ollama",
+    "enter_api_key:OLLAMA_API_KEY=***"
+  ]
+}
